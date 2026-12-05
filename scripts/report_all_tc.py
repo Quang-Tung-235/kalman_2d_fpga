@@ -24,13 +24,16 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+import sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parents[1] / "model"))   # model/: kalman_ref, kf_model_v2
 import kalman_ref
 from compare import decode_hex, load_case, load_hex_rows, read_output
 from gen_vectors import ALL, OUT as VEC
-from kf_model_v2 import PARAMS_V1, PARAMS_PATH, kalman_f64_v2, metric_masks
+from kf_model_v2 import FIGURES, PARAMS_V1, RESULTS, kalman_f64_v2, metric_masks
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = PARAMS_PATH.parent
+OUT = RESULTS
 MC = ROOT / "research/experiments/EXP-0001/valid/metrics.json"
 HELD = ROOT / "research/experiments/EXP-0007/metrics.json"
 COLORS = {"Đo": "tab:orange", "Kalman v1": "tab:green", "Kalman v2": "tab:blue"}
@@ -91,7 +94,8 @@ def plot_all(rows, data):
                       ("Kalman v1", [r["v1_all"]["rmse"] for r in rows]),
                       ("Kalman v2", [r["v2_all"]["rmse"] for r in rows])],
          "RMSE (px)", "RMSE vị trí, lọc trên toàn bộ mẫu")
-    fig.savefig(OUT / "summary_mse_rmse_all_tc.png", dpi=150)
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIGURES / "summary_mse_rmse_all_tc.png", dpi=150)
     plt.close(fig)
 
     fig, ax = plt.subplots(1, 2, figsize=(15, 5.5), layout="constrained")
@@ -103,7 +107,7 @@ def plot_all(rows, data):
         bars(ax[1], tcs, [("Kalman v1", [mc[t]["v1"]["M1"] for t in tcs]),
                           ("Kalman v2", [mc[t]["v2"]["M1"] for t in tcs])],
              "RMSE (px)", "Dự đoán 1 bước — Monte-Carlo 100 seed/kịch bản (VALID)")
-    fig.savefig(OUT / "summary_pred_rmse_all_tc.png", dpi=150)
+    fig.savefig(FIGURES / "summary_pred_rmse_all_tc.png", dpi=150)
     plt.close(fig)
 
     if HELD.is_file():
@@ -118,7 +122,7 @@ def plot_all(rows, data):
                 series.insert(0, ("Đo", [meas[f] for f in fam]))
             bars(a, fam, series, "RMSE (px, thang log)",
                  f"HELD-OUT 9 họ quỹ đạo mới, 100 seed — {title}", log=True)
-        fig.savefig(OUT / "heldout_rmse.png", dpi=150)
+        fig.savefig(FIGURES / "heldout_rmse.png", dpi=150)
         plt.close(fig)
 
 

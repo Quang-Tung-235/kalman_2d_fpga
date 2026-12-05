@@ -1,6 +1,6 @@
 # Mathematical specification — active V2 (as-is, reverse-engineered 2026-12-04)
 
-Sources: `rtl/core/kalman_core.v`, `scripts/kalman_ref.py` (`kalman_hw_f32`, bit-exact FP32), `scripts/kf_model_v2.py` (`kalman_f64_v2`, float64), `results/v2/params_v2.json`. Design notes: `docs/V2_SPEC.md`, `docs/RTL_V2_NOTES.md`.
+Sources: `rtl/kalman/kalman_core.v`, `model/kalman_ref.py` (`kalman_hw_f32`, bit-exact FP32), `model/kf_model_v2.py` (`kalman_f64_v2`, float64), `config/params_v2.json`. Design notes: `docs/spec_v2.md`, `docs/rtl_notes_v2.md`.
 
 ## MATH-001 State and model
 - State x = [x, vx, y, vy]ᵀ, pixel units, sample period DT = 1 frame. Measurement z = [zx, zy]ᵀ, H = [[1,0,0,0],[0,0,1,0]].
@@ -31,7 +31,7 @@ The core outputs the **filtered** estimate x̂(k|k) after consuming z(k). The on
 - `kalman_ref.kalman_hw_f32` and `kf_model_v2` agree on this rule. History: the pre-fix behaviour (zy = NaN/Inf caused permanent NaN state) is recorded in `verification/rtl-audit/` (ISSUE-001).
 
 ## MATH-007 Arithmetic (Layer B)
-IEEE-754 binary32 format, add/mul/div units in `rtl/core/fp32_*.v`, round-to-nearest-even on the tested domain (480,576 vectors, 0 mismatches vs numpy float32). The NaN/Inf/denormal contract is **not yet specified** (TASK-0002 establishes it).
+IEEE-754 binary32 format, add/mul/div units in `rtl/kalman/fp32_*.v`, round-to-nearest-even on the tested domain (480,576 vectors, 0 mismatches vs numpy float32). The NaN/Inf/denormal contract is **not yet specified** (TASK-0002 establishes it).
 
 ## Assumptions (provisional, owner to confirm)
 - A-1: the target is a single object tracked in camera pixels at 30–60 frames/s (V2_SPEC mentions a camera). DT = 1 frame.

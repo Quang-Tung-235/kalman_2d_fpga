@@ -26,13 +26,13 @@ và gate Mahalanobis để loại ngoại lai.
 | Khớp RTL ↔ mô hình FP32 | 400/400 | **1716/1716** bit-exact | Icarus Verilog |
 | Tài nguyên, Fmax | 33.586 LE (22 %), 59,0 MHz | *chưa đo* | Quartus II 13.0sp1 ([v1](results/v1/quartus/uart_top)) |
 
-![MSE và RMSE của 10 kịch bản](results/v2/summary_mse_rmse_all_tc.png)
+![MSE và RMSE của 10 kịch bản](results/v2/figures/summary_mse_rmse_all_tc.png)
 
 | Ngoại lai (tc05) | Quỹ đạo tròn có ngoại lai (tc09) |
 |---|---|
-| ![tc05](results/v2/tc05_outlier_hw_v1_vs_v2.png) | ![tc09](results/v2/tc09_circle_outlier_hw_v1_vs_v2.png) |
+| ![tc05](results/v2/figures/tc05_outlier_hw_v1_vs_v2.png) | ![tc09](results/v2/figures/tc09_circle_outlier_hw_v1_vs_v2.png) |
 
-Bảng đầy đủ: [results/v2/metrics_all_tc.md](results/v2/metrics_all_tc.md). Phân tích chi tiết: [docs/BAO_CAO_V2.md](docs/BAO_CAO_V2.md).
+Bảng đầy đủ: [results/v2/metrics_all_tc.md](results/v2/metrics_all_tc.md). Phân tích chi tiết: [docs/reports/BAO_CAO_V2.md](docs/reports/BAO_CAO_V2.md).
 
 ## Kiến trúc
 
@@ -47,34 +47,43 @@ Bảng đầy đủ: [results/v2/metrics_all_tc.md](results/v2/metrics_all_tc.md
      19 byte: 55 AA | x̂ | vx | ŷ | vy | CS
 ```
 
-Chi tiết FSM, pipeline và số chu kỳ: [docs/TECHNICAL_DOCUMENTATION.md](docs/TECHNICAL_DOCUMENTATION.md) (v1) và
-[docs/RTL_V2_NOTES.md](docs/RTL_V2_NOTES.md) (v2). Đặc tả toán học: [specs/mathematical-spec.md](specs/mathematical-spec.md).
+Chi tiết FSM, pipeline và số chu kỳ: [docs/architecture_v1.md](docs/architecture_v1.md) (v1) và
+[docs/rtl_notes_v2.md](docs/rtl_notes_v2.md) (v2). Đặc tả toán học: [specs/mathematical-spec.md](specs/mathematical-spec.md).
 
 ## Cấu trúc thư mục
 
 ```text
 kalman_2d_fpga/
-├── rtl/                 Verilog của thiết kế chính
-│   ├── core/            fp32_add, fp32_mul, fp32_div, mat_mul, mat_add, kalman_core
-│   ├── comm/            uart_rx, uart_tx, packet_parser, packet_builder
-│   └── top/             kalman_top (top-level cho board, giao tiếp UART)
-├── tb/                  testbench Icarus/ModelSim
-│   └── vectors/         vector kiểm thử: đo (*_meas.hex), truth, kỳ vọng FP32, đầu ra RTL
-├── sim/                 script ModelSim/Questa (.do)
-├── scripts/             Python: mô hình FP32 bit-exact, mô hình float64, sinh vector, so sánh, vẽ hình, chạy board
-├── quartus/             project Quartus II 13.0sp1 cho DE2i-150 (.qsf, .sdc, create_project.tcl, build_v2.ps1)
-├── board_tests/
-│   ├── jtag/            kiểm thử lõi trên board chỉ cần USB-Blaster (In-System Sources & Probes) và test I/O
-│   └── uart/            chẩn đoán đường USB-UART, script chạy board qua UART
+├── rtl/                    RTL dùng chung, không phụ thuộc board
+│   ├── fp32/               fp32_add, fp32_mul, fp32_div (IEEE-754, FTZ)
+│   ├── kalman/             kalman_core (FSM), mat_mul, mat_add, positional_transform
+│   ├── uart/               uart_rx, uart_tx, packet_parser, packet_builder
+│   └── filelists/          *.f — danh sách file duy nhất cho Icarus, ModelSim, Verilator và Quartus
+├── fpga/de2i150/           phần riêng của kit DE2i-150 (Quartus II 13.0sp1)
+│   ├── uart_top/           thiết kế chính: kalman_top + .qsf/.sdc + create_project.tcl (gán chân)
+│   ├── jtag_selftest/      lõi + ROM + JTAG (In-System Sources & Probes), tự kiểm tra trên chip
+│   ├── io_test/            kiểm tra LED/HEX/SW/KEY/clock
+│   ├── uart_diag/          chẩn đoán đường USB-UART
+│   ├── common/             gán chân, SDC, hex7seg, hàm tạo project
+│   └── build_v2.ps1        build + tổng hợp tài nguyên/timing (Windows)
+├── host/                   script PC điều khiển kit
+│   ├── uart/               board_smoke_test, board_run, uart_test (qua CP2102), run_diag
+│   └── jtag/               run_tests (check/build/io/kf), gen_rom, tcl/ cho quartus_stp
+├── model/                  mô hình tham chiếu: kalman_ref (FP32 bit-exact), kf_model_v2 (float64)
+├── config/                 params_v2.json — tham số thuật toán v2
+├── tb/                     testbench: unit/ (FP32), core/ (lõi, FSM, NaN), system/ (UART top), vectors/
+├── sim/                    script ModelSim/Questa (.do)
+├── scripts/                sinh vector, so sánh bit-exact, tính sai số, vẽ hình, báo cáo
 ├── results/
-│   ├── v2/              số liệu và hình của v2 (mô phỏng RTL, Monte-Carlo, held-out)
-│   └── v1/              kết quả board, báo cáo Quartus, .sof và hình của v1
-├── docs/                tài liệu kỹ thuật và báo cáo (tiếng Việt)
-├── specs/               đặc tả toán học và quy tắc benchmark đăng ký trước
-├── research/            benchmark Monte-Carlo, bộ lọc ứng viên, các thí nghiệm EXP-0001..0007
-├── verification/        bằng chứng kiểm chứng: lint, audit RTL, các bản sửa lỗi
-├── Makefile             mô phỏng và kiểm thử (Icarus Verilog)
-└── requirements.txt     thư viện Python
+│   ├── v2/                 metrics_*.md/json, figures/ (hình), board_*/ (kết quả chạy trên kit v2)
+│   └── v1/                 kết quả chạy trên kit v1 (UART, JTAG), tóm tắt báo cáo Quartus
+├── docs/                   báo cáo, đặc tả v2, kiến trúc, hướng dẫn kit ([mục lục](docs/README.md))
+├── specs/                  đặc tả toán học và đặc tả đánh giá (Spec-Driven Development)
+├── research/               giả thuyết, thí nghiệm EXP-xxxx, benchmark Monte-Carlo
+├── verification/           cổng chất lượng, audit RTL, bằng chứng sửa lỗi
+├── Makefile                make help | test | lint | report-all | plots
+├── CHANGELOG.md            lịch sử phiên bản
+└── requirements.txt        thư viện Python (NumPy, Matplotlib, pyserial)
 ```
 
 ## Bắt đầu nhanh
@@ -85,31 +94,39 @@ Cần Linux (hoặc WSL) với [Icarus Verilog](https://github.com/steveicarus/i
 git clone https://github.com/Quang-Tung-235/kalman_2d_fpga.git && cd kalman_2d_fpga
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 make test          # FP32 unit, 9 kịch bản lõi Kalman (bit-exact), top UART, FP góc, NaN/Inf, FSM
-make report-all    # bảng MSE/RMSE và hình tổng hợp trong results/v2/
+make report-all    # bảng MSE/RMSE -> results/v2/, hình -> results/v2/figures/
 ```
 
 | Lệnh | Việc làm |
 |---|---|
+| `make help` | Liệt kê mọi lệnh |
 | `make core` | Mô phỏng lõi với 9 kịch bản, so bit-exact với mô hình FP32 (`scripts/compare.py`) |
-| `make fp` | Kiểm tra fp32_add/mul/div với 480.576 phép tính |
+| `make fp` | Kiểm tra fp32_add/mul/div với 480.576 phép tính (tự sinh vector) |
 | `make top` | Mô phỏng toàn hệ thống qua UART (16 gói) |
+| `make lint` | Verilator lint cho lõi, top UART, top JTAG |
 | `make vectors` | Sinh lại vector kiểm thử |
-| `python scripts/plot_results.py all --compare` | Vẽ quỹ đạo và sai số, so sánh v1/v2 |
+| `make plots` | Vẽ quỹ đạo và sai số từng kịch bản, so sánh v1/v2 |
 
-## Chạy trên FPGA
+## Chạy trên kit DE2i-150 (Windows, từ gốc repo)
 
-- **Biên dịch Quartus** (Windows, PowerShell): `cd quartus; powershell -ExecutionPolicy Bypass -File .\build_v2.ps1 -Jtag`
-- **Kiểm thử qua JTAG** (chỉ cần USB-Blaster): [docs/board_jtag.md](docs/board_jtag.md)
-- **Chạy qua UART** (module CP2102 ở GPIO[0]/GPIO[1]): [docs/uart_top.md](docs/uart_top.md)
-- Hướng dẫn đầy đủ: [docs/BAO_CAO_V2.md §8](docs/BAO_CAO_V2.md)
+| Bước | Lệnh |
+|---|---|
+| 1. Tạo project, gán chân, biên dịch | `powershell -ExecutionPolicy Bypass -File .\fpga\de2i150\build_v2.ps1 -Jtag` |
+| 2. Nạp FPGA | `quartus_pgm -c "USB-Blaster [USB-0]" -m JTAG -o "p;fpga\de2i150\uart_top\output_files\kalman_de2i_150.sof@1"` |
+| 3a. Chạy qua UART (CP2102 ở GPIO[0]/GPIO[1]) | `python host\uart\board_run.py COM5 all` |
+| 3b. Chạy qua JTAG (chỉ cần USB-Blaster) | `python host\jtag\run_tests.py kf` |
+| 4. So sánh, tính sai số, vẽ hình | `python scripts\compare.py tc05_outlier --board` · `python scripts\plot_results.py all --board` |
 
-Nạp `.sof` qua JTAG chỉ ghi vào SRAM của FPGA, mất khi tắt nguồn; repo không ghi flash cấu hình.
+Chi tiết và kết quả kỳ vọng: [docs/reports/BAO_CAO_V2.md §8](docs/reports/BAO_CAO_V2.md),
+[fpga/de2i150/README.md](fpga/de2i150/README.md), [docs/board_uart.md](docs/board_uart.md), [docs/board_jtag.md](docs/board_jtag.md).
+
+Nạp `.sof` qua JTAG chỉ ghi vào SRAM của FPGA, cấu hình mất khi tắt nguồn. Repo không ghi flash cấu hình.
 
 ## Kiểm chứng
 
 Kiểm chứng theo ba lớp:
 1. Mô hình tham chiếu float64 và một hiện thực ma trận đầy đủ độc lập.
-2. Mô hình FP32 bit-exact (`scripts/kalman_ref.py`).
+2. Mô hình FP32 bit-exact (`model/kalman_ref.py`).
 3. RTL mô phỏng bằng Icarus.
 
 Lint bằng Verilator và Yosys. Các lỗi tìm được khi audit (NaN/Inf làm hỏng trạng thái, tràn bộ đếm gate) đã được sửa
@@ -129,11 +146,12 @@ quy tắc chọn đăng ký trước trong [specs/benchmark-spec.md](specs/bench
 
 | Tài liệu | Nội dung |
 |---|---|
-| [docs/BAO_CAO_V2.md](docs/BAO_CAO_V2.md) | Báo cáo nâng cấp v2: nguyên nhân, thuật toán, thay đổi, kết quả, hướng dẫn chạy board |
-| [docs/BAO_CAO_TONG_QUAN.md](docs/BAO_CAO_TONG_QUAN.md) | Báo cáo tổng quan v1 |
-| [docs/TECHNICAL_DOCUMENTATION.md](docs/TECHNICAL_DOCUMENTATION.md) | Tài liệu kỹ thuật chi tiết (v1) |
-| [docs/V2_SPEC.md](docs/V2_SPEC.md), [docs/RTL_V2_NOTES.md](docs/RTL_V2_NOTES.md) | Đặc tả và ghi chú RTL v2 |
-| [specs/](specs) | Đặc tả toán học, quy tắc benchmark |
+| [docs/reports/BAO_CAO_V2.md](docs/reports/BAO_CAO_V2.md) | Báo cáo nâng cấp v2: nguyên nhân, thuật toán, thay đổi, kết quả, hướng dẫn chạy trên kit |
+| [docs/reports/BAO_CAO_TONG_QUAN.md](docs/reports/BAO_CAO_TONG_QUAN.md) | Báo cáo tổng quan v1 |
+| [docs/architecture_v1.md](docs/architecture_v1.md) | Tài liệu kỹ thuật chi tiết (v1) |
+| [docs/spec_v2.md](docs/spec_v2.md), [docs/rtl_notes_v2.md](docs/rtl_notes_v2.md) | Đặc tả và ghi chú RTL v2 |
+| [specs/](specs) | Đặc tả toán học, quy tắc benchmark, sơ đồ Spec-Driven Development |
+| [CHANGELOG.md](CHANGELOG.md) | Lịch sử phiên bản |
 
 ## Giấy phép
 

@@ -3,7 +3,7 @@
 Đọc trực tiếp từ Git (`git show REF:path`) các file đã lưu ở phiên bản đó:
   vector đo/truth  tb/vectors/<tc>_meas.hex, <tc>_truth.csv
   đầu ra           rtl   : tb/vectors/<tc>_hw.txt                     (mô phỏng RTL)
-                   board : board_tests/uart/results/<tc>_board.txt    (đo trên board)
+                   board : tb/vectors/<tc>_board.txt                  (đo trên board, do host/uart/board_run.py ghi)
                    exp   : tb/vectors/<tc>_exp.hex                    (mô hình FP32)
 Tự nhận bố cục thư mục của từng phiên bản: bố cục hiện tại, hoặc bố cục cũ (≤ v2.0.1-rc.1) với
 kalman_2d_fpga/tb/vectors và uart_board_test/results.
@@ -34,7 +34,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 # (thư mục vector, thư mục kết quả board, các thư mục RTL) — bố cục mới trước, bố cục cũ sau
 LAYOUTS = (
-    ("tb/vectors", "board_tests/uart/results", ("rtl", "board_tests/jtag/rtl", "board_tests/uart/diag")),
+    ("tb/vectors", "tb/vectors", (":(glob)rtl/**/*.v", ":(glob)fpga/de2i150/uart_top/rtl/*.v")),     # host/uart/board_run.py ghi <tc>_board.txt cạnh vector
     ("kalman_2d_fpga/tb/vectors", "uart_board_test/results",
      ("kalman_2d_fpga/rtl", "jtag_board_test/rtl", "uart_board_test/rtl")),
 )
@@ -49,14 +49,16 @@ def layout(ref):
 F = np.array([[1, 1, 0, 0], [0, 1, 0, 0], [0, 0, 1, 1], [0, 0, 0, 1]], dtype=float)
 
 
-def last_commit(ref, *paths):
-    return subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%H", ref, "--", *paths],
+def last_commit(ref, *paths, content_only=False):
+    # content_only: bỏ qua commit chỉ đổi tên/chuyển chỗ file (rename 100 %), chỉ tính thay đổi nội dung
+    extra = ["-M", "--diff-filter=ACDMT"] if content_only else []
+    return subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%H", *extra, ref, "--", *paths],
                           capture_output=True, text=True).stdout.strip()
 
 
 def is_stale(ref, path):
     """Đầu ra được commit trước lần sửa RTL cuối cùng ở phiên bản này → có thể không còn đúng."""
-    out, rtl = last_commit(ref, path), last_commit(ref, *layout(ref)[2])
+    out, rtl = last_commit(ref, path), last_commit(ref, *layout(ref)[2], content_only=True)
     if not out or not rtl or out == rtl:
         return False
     r = subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", out, rtl])

@@ -8,11 +8,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+import sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parents[1] / "model"))   # model/: kalman_ref, kf_model_v2
 from compare import decode_hex, gate_flags, load_case, load_hex_rows, read_output
 from gen_vectors import ALL, OUT as VEC
-from kf_model_v2 import PARAMS_PATH, PARAMS_V1, kalman_f64_v2, load_params_v2
+from kf_model_v2 import FIGURES, PARAMS_V1, kalman_f64_v2, load_params_v2
 
-OUT = PARAMS_PATH.parent
+OUT = FIGURES
 
 
 def plot(tc, src, *, directory=VEC, out=OUT, compare=False):
@@ -91,4 +94,7 @@ if __name__ == "__main__":
     parser.add_argument("--compare", action="store_true", help="Vẽ cả đường Kalman v1 và v2")
     args = parser.parse_args()
     for tc in (ALL if "all" in args.tc else args.tc):
+        if args.src == "board" and not (args.vectors / f"{tc}_board.txt").exists():
+            print(f"bỏ qua {tc}: chưa có {tc}_board.txt (chạy host/uart/board_run.py)")
+            continue
         plot(tc, args.src, directory=args.vectors, out=args.out, compare=args.compare)

@@ -6,6 +6,9 @@ from pathlib import Path
 
 import numpy as np
 
+import sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parents[1] / "model"))   # model/: kalman_ref, kf_model_v2
 import kalman_ref
 from gen_vectors import OUT as VEC
 from kf_model_v2 import PARAMS_V1, kalman_f64_v2, load_params_v2, metric_masks

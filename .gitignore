@@ -11,6 +11,8 @@ archive/
 .orchestration/logs/
 /.venv
 # Quartus build outputs of new builds (V1 artifacts are kept in results/v1/)
-quartus/output_files/
-board_tests/**/output_files/
+fpga/**/output_files/
 **/transcript
+# build outputs (make), generated vectors
+/build/
+tb/vectors/fp_vectors.hex

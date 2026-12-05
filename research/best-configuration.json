@@ -1,7 +1,7 @@
 {
   "current_best": "BASELINE-C = V2 + robustness fix EXP-0003 (ISSUE-001/rej_cnt)",
   "source_revision": "(this commit)",
-  "parameters_file": "results/v2/params_v2.json",
+  "parameters_file": "config/params_v2.json",
   "parameters": {
     "DT": 1.0,
     "R": 50.0,

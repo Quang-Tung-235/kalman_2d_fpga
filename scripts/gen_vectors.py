@@ -10,6 +10,9 @@ from pathlib import Path
 
 import numpy as np
 
+import sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parents[1] / "model"))   # model/: kalman_ref, kf_model_v2
 from kalman_ref import f2h, kalman_hw_f32
 
 OUT = Path(__file__).resolve().parents[1] / "tb/vectors"

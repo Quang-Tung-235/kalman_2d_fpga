@@ -11,10 +11,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+import sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parents[1] / "model"))   # model/: kalman_ref, kf_model_v2
 from gen_vectors import ALL, OUT as VEC
-from kf_model_v2 import PARAMS_PATH
+from kf_model_v2 import FIGURES, RESULTS
 
-OUT = PARAMS_PATH.parent
+OUT = RESULTS
 COMPARE = Path(__file__).with_name("compare.py")
 
 
@@ -87,7 +90,8 @@ def plot_summary(metrics, series, title, ylabel, filename):
     ax.set_axisbelow(True)
     ax.grid(axis="y", alpha=0.25)
     ax.legend()
-    fig.savefig(OUT / filename, dpi=150)
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIGURES / filename, dpi=150)
     plt.close(fig)
 
 

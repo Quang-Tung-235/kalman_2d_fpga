@@ -7,7 +7,7 @@ import sys
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path[:0] = [str(ROOT / "model"), str(ROOT / "scripts")]
 from kalman_ref import DEFAULT_V2, kalman_hw_f32, kalman_hw_f32_info
 
 SEED = 20261204

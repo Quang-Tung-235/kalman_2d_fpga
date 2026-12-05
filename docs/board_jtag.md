@@ -1,8 +1,8 @@
 # Test DE2i-150 chỉ bằng USB-Blaster (không cần mạch USB-UART)
 
-Folder `board_tests/jtag/` **độc lập** với thiết kế chính ở gốc repo, chỉ **đọc** từ đó:
-- RTL lõi `rtl/core/*.v` (dùng nguyên văn, không sửa, không sao chép)
-- vector `tb/vectors/<tc>_meas.hex`, `_exp.hex`, `_hw.txt`
+Bộ test JTAG dùng chung RTL với thiết kế chính và không sao chép file nào:
+- RTL lõi lấy theo danh sách `rtl/filelists/kalman_core.f` (`rtl/fp32/`, `rtl/kalman/`).
+- Vector lấy từ `tb/vectors/<tc>_meas.hex`, `_exp.hex`, `_hw.txt`.
 
 PC nói chuyện với FPGA qua chính cáp USB-Blaster (JTAG), dùng khối *In-System Sources & Probes*
 của Quartus. Không cần thêm dây, không cần mạch USB-UART.
@@ -10,25 +10,27 @@ của Quartus. Không cần thêm dây, không cần mạch USB-UART.
 ## Cấu trúc
 
 ```
-board_tests/jtag/
-├── rtl/        hex7seg.v (+bin2bcd16)  board_io_test_top.v  kf_jtag_top.v
-├── quartus/    create_projects.tcl  de2i150_pins.tcl  jtag_test.sdc
-│   ├── io_test/   (project; Quartus sinh output_files/io_test.sof)
-│   └── kf_jtag/   (project + rom_meas.hex rom_exp.hex; Quartus sinh output_files/kf_jtag.sof)
-├── tcl/        issp_lib.tcl  io_test.tcl  kf_host.tcl  kf_selftest.tcl   (chạy trong quartus_stp)
-├── scripts/    run_tests.py  gen_rom.py  common.py
-└── results/    kết quả lần chạy mới (kết quả V1 lưu ở results/v1/board_jtag/ của repo)
+fpga/de2i150/
+├── common/          project_lib.tcl  de2i150_pins.tcl (gán chân)  board_test.sdc  rtl/hex7seg.v
+├── io_test/         create_project.tcl  io_test.qpf/.qsf  rtl/board_io_test_top.v
+│                    (Quartus sinh output_files/io_test.sof)
+└── jtag_selftest/   create_project.tcl  kf_jtag.qpf/.qsf  rom_meas.hex  rom_exp.hex
+                     rtl/kf_jtag_top.v  sim/ (testbench + run_sim.do cho ModelSim)
+                     (Quartus sinh output_files/kf_jtag.sof)
+host/jtag/           run_tests.py  gen_rom.py  common.py
+└── tcl/             issp_lib.tcl  io_test.tcl  kf_host.tcl  kf_selftest.tcl   (chạy trong quartus_stp)
+results/v2/board_jtag/   kết quả lần chạy mới (kết quả V1 ở results/v1/board_jtag/)
 ```
 
 ## Chạy
 
 ```powershell
-cd F:\kalman_2d_fpga\board_tests\jtag
-python scripts\run_tests.py check          # 1. driver + chuỗi JTAG có thấy EP4CGX150 không
-python scripts\run_tests.py build all      # 2. tạo ROM + biên dịch 2 file .sof
-python scripts\run_tests.py io             # 3. test phần cứng board (LED, HEX, SW, KEY, clock)
-python scripts\run_tests.py kf             # 4. test lõi Kalman: 400 mẫu qua JTAG + tự kiểm tra
-python scripts\run_tests.py all            #    = check + io + kf
+cd F:\kalman_2d_fpga                              # gốc repo
+python host\jtag\run_tests.py check          # 1. driver + chuỗi JTAG có thấy EP4CGX150 không
+python host\jtag\run_tests.py build all      # 2. tạo ROM + tạo project + biên dịch 2 file .sof
+python host\jtag\run_tests.py io             # 3. test phần cứng board (LED, HEX, SW, KEY, clock)
+python host\jtag\run_tests.py kf             # 4. test lõi Kalman: 400 mẫu qua JTAG + tự kiểm tra
+python host\jtag\run_tests.py all            #    = check + io + kf
 ```
 
 ### Bài test 1 — phần cứng board (`io_test.sof`)
@@ -60,7 +62,7 @@ HEX7-6 đếm giây (đúng 1 s/lần ⇒ clock đúng), HEX5-4 = số lần nh�
 Thời gian vòng PC → FPGA → PC qua JTAG (vài chục ms) chủ yếu do USB-Blaster.
 Độ trễ cập nhật của lõi v2 ở 50 MHz là **2,62 µs** (131 × 20 ns).
 Để tổng hợp báo cáo tài nguyên và timing cho cả UART và `kf_jtag`, chạy
-[build_v2.ps1](../quartus/build_v2.ps1) với tùy chọn `-Jtag`.
+[build_v2.ps1](../fpga/de2i150/build_v2.ps1) với tùy chọn `-Jtag`.
 
 ## Sửa driver USB-Blaster (Windows 11 báo Code 39)
 
@@ -72,7 +74,7 @@ nên Device Manager hiện dấu ⚠ và `jtagconfig` báo *No JTAG hardware ava
 1. Tải **Quartus Prime Programmer and Tools** (miễn phí, bản Lite/Standard mới) từ Intel FPGA Download Center, cài đặt.
 2. Device Manager → *Altera USB-Blaster* (dấu ⚠) → *Update driver* → *Browse my computer* →
    chọn thư mục `<thư mục cài>\qprogrammer\drivers\usb-blaster` (tick *Include subfolders*).
-3. Rút/cắm lại cáp, chạy `python scripts\run_tests.py check`.
+3. Rút/cắm lại cáp, chạy `python host\jtag\run_tests.py check`.
    Quartus 13.0 vẫn dùng bình thường với driver mới (biên dịch, quartus_pgm, quartus_stp).
 
 **Cách 2 — tạm thời, chỉ thử khi chưa làm được cách 1 (không chắc vượt qua được chính sách

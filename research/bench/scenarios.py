@@ -10,7 +10,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
-sys.path.insert(0, str(SCRIPTS))
+sys.path[:0] = [str(ROOT / "model"), str(SCRIPTS)]
 import gen_vectors
 
 CASES = tuple(gen_vectors.ALL)
