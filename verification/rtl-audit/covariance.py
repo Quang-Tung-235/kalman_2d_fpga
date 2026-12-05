@@ -7,7 +7,7 @@ import sys
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "kalman_2d_fpga/scripts"))
+sys.path.insert(0, str(ROOT / "scripts"))
 from kalman_ref import DEFAULT_V2, kalman_hw_f32, kalman_hw_f32_info
 
 SEED = 20261204
@@ -79,7 +79,7 @@ def metrics(name, measurements):
 
 def main():
     print(f"NumPy {np.__version__} reference defaults {DEFAULT_V2}")
-    tc11_path = ROOT / "kalman_2d_fpga/tb/vectors/tc11_long_meas.hex"
+    tc11_path = ROOT / "tb/vectors/tc11_long_meas.hex"
     data = tc11_path.read_bytes()
     print(f"tc11 source SHA-256 {hashlib.sha256(data).hexdigest()}")
     words = np.array([[int(word, 16) for word in row.split()] for row in data.splitlines() if row.strip()],

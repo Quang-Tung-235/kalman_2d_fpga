@@ -9,7 +9,7 @@ import sys
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = ROOT / "kalman_2d_fpga/scripts"
+SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import gen_vectors
 

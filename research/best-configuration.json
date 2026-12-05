@@ -1,7 +1,7 @@
 {
   "current_best": "BASELINE-C = V2 + robustness fix EXP-0003 (ISSUE-001/rej_cnt)",
   "source_revision": "(this commit)",
-  "parameters_file": "kalman_2d_fpga/results/v2/params_v2.json",
+  "parameters_file": "results/v2/params_v2.json",
   "parameters": {
     "DT": 1.0,
     "R": 50.0,
@@ -12,7 +12,7 @@
     "GATE": 75.0,
     "MAX_REJ": 2
   },
-  "dataset_revision": "kalman_2d_fpga/tb/vectors @ dfa6c1b",
+  "dataset_revision": "tb/vectors @ dfa6c1b",
   "verification": {
     "rtl_bit_exact": "1716/1716 + issue001/core-fsm PASS (Claude re-run 2026-12-04)",
     "fp_units": "480576 vectors 0 mismatches (make fp)",

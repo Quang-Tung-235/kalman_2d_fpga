@@ -1,9 +1,0 @@
-n_done 400
-n_match 400
-n_latok 400
-lat_min 56
-lat_max 152
-first_bad 65535
-total_clk 61401
-pass 1
-last_lat 152

@@ -1,0 +1,5 @@
+# Mô phỏng, so sánh, vẽ hình, benchmark
+numpy>=1.26
+matplotlib>=3.8
+# Chỉ cần khi chạy trên board qua UART (scripts/board_run.py, board_tests/uart)
+pyserial>=3.5

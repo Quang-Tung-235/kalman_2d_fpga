@@ -6,7 +6,7 @@ import sys
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "kalman_2d_fpga/scripts"))
+sys.path.insert(0, str(ROOT / "scripts"))
 from kalman_ref import DEFAULT_V2, kalman_hw_f32
 from kf_model_v2 import kalman_f64_v2
 

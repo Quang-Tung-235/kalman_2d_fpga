@@ -10,3 +10,7 @@ archive/
 # local-only: agent tmux logs, venv symlinks in worktrees
 .orchestration/logs/
 /.venv
+# Quartus build outputs of new builds (V1 artifacts are kept in results/v1/)
+quartus/output_files/
+board_tests/**/output_files/
+**/transcript
