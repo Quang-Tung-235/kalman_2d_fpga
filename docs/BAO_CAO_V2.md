@@ -2,7 +2,7 @@
 
 > Báo cáo v1 giữ nguyên ở `docs/BAO_CAO_TONG_QUAN.md`; kết quả và báo cáo Quartus của v1 ở `results/v1/`.
 
-## 0. Tóm tắt (đọc 1 phút)
+## 0. Tóm tắt
 
 | Câu hỏi | v1 | v2 |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Bộ lọc Kalman 2D FP32 trên FPGA
+# Bộ lọc Kalman 2D FP32 trên FPGA DE2i-150
 
 [![CI](https://github.com/Quang-Tung-235/kalman_2d_fpga/actions/workflows/ci.yml/badge.svg)](https://github.com/Quang-Tung-235/kalman_2d_fpga/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
