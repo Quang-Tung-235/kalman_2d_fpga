@@ -1,0 +1,9 @@
++ iverilog -g2005 -Wall -s uart_overlap -o ../verification/rtl-audit/uart-overlap.vvp rtl/core/fp32_add.v rtl/core/fp32_div.v rtl/core/fp32_mul.v rtl/core/kalman_core.v rtl/core/mat_add.v rtl/core/mat_mul.v rtl/core/positional_transform.v rtl/comm/packet_builder.v rtl/comm/packet_parser.v rtl/comm/uart_rx.v rtl/comm/uart_tx.v rtl/top/kalman_top.v ../verification/rtl-audit/uart-overlap.v
++ stdbuf -oL vvp -n ../verification/rtl-audit/uart-overlap.vvp
+UART completion=1 builder_busy=0 time=952490000
+UART completion=2 builder_busy=1 time=1909930000
+UART overlap completions=2 busy_completions=1 output_bytes=19
+FATAL: ../verification/rtl-audit/uart-overlap.v:63: FAIL two requests produced fewer than two replies
+       Time: 4911922320  Scope: uart_overlap
++ printf 'exit=%s\n' 1
+exit=1

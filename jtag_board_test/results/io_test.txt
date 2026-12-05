@@ -1,0 +1,6 @@
+[1] SW[17:0] = 000000000000000000   KEY[3:0] = 1111 (1 = nha)
+[2] CLOCK_50 do duoc = 49.916 MHz (sai lech 0.17%, 1 lan doc JTAG ~1.8 ms) -> DAT
+[3] Da chay xong mau LED/HEX (xac nhan bang mat)
+[4] SW gat ca 2 chieu: 18/18 
+[4] KEY da nhan     : 4/4 
+[3] Nguoi dung xac nhan bang mat (2026-11-17): tat ca LEDR, LEDG va 8 HEX deu sang dung -> DAT

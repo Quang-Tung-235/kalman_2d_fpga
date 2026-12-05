@@ -1,0 +1,20 @@
+{
+  "split": "held-out",
+  "filter_runs": 0,
+  "numpy": "2.5.5",
+  "seed_start": 9000,
+  "seed_end_inclusive": 9999,
+  "runs_per_family": 1000,
+  "sha256": "5b7d28c4a2a0c98b788657355a1ac1c002844a491581c8f7b21f12e2f9442413",
+  "families": {
+    "figure_8": "f663f3bb053a152e3ecf28e65607207e55bf0a661519e820b64baf14b8fbc761",
+    "stop_and_go": "4f5bef17ca0bbbe4d75bf9f57766ccab2dc5bd9ca5b2cfc1b55348266fa9604a",
+    "ellipse": "fcae3aaecaf8859f8e25ea6343f8d18e70c2f6f605e955ad78a193ea6035fd76",
+    "sharp_turns": "e71f3861780e04637dee24878b67a6e03de5c62331c6083da19ea4a0f27a3a8c",
+    "heavy_tailed_noise": "7f671dc15fbecc4f596b9206745c73f8c117283bf553e9f5b29b8b43c743f8a4",
+    "random_packet_loss": "8e1f951d0c94dcaa7c69af79d7e8af0b74bbb14f2333b13160c2a2c6e9cfff2d",
+    "long_occlusion": "0237b8e7c9a2c2fee864fe3df8f3cd21f5ea59f4b80ac0dfdf7afcfc8cc1abc9",
+    "outlier_during_reacquisition": "4ae13b5b698be7ac49a1384ebc4147353ae304f1f61cd4ce9673b102cd7d11c8",
+    "negative_large_coordinates": "639cc4704717a268f21466ae5855fa3e7153d3cab6a7fafc3fb257170e1b47df"
+  }
+}

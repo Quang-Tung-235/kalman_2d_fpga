@@ -1,0 +1,5 @@
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python - (append registry proposals from frozen configs and VALID metrics)
+Appended EXP-0004 proposal
+Appended EXP-0005 proposal
+Appended EXP-0006 proposal
+exit=0

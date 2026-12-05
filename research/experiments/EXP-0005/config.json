@@ -1,0 +1,30 @@
+{
+  "candidate": "h1",
+  "chosen_on": "dev",
+  "selected": "h1_h0",
+  "variants": {
+    "h1_v2": {
+      "settings": {
+        "q": 0.75,
+        "PV0": 62.5,
+        "GATE": 75.0,
+        "MAX_REJ": 2
+      },
+      "two_point": true,
+      "alpha": 1.0,
+      "tau": null
+    },
+    "h1_h0": {
+      "settings": {
+        "q": 0.65625,
+        "PV0": 54.6875,
+        "GATE": 70.3125,
+        "MAX_REJ": 2
+      },
+      "two_point": true,
+      "alpha": 1.0,
+      "tau": null
+    }
+  },
+  "v2_param_sha256": "499afb610c55d8f98a5d700976983967543fb5fbc7b534ca2feab3a6ae987519"
+}

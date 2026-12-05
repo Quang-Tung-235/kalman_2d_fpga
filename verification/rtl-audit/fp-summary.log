@@ -1,0 +1,2 @@
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python verification/rtl-audit/summarize_fp.py verification/rtl-audit/fp-corner.log > verification/rtl-audit/fp-results.csv
+exit=0

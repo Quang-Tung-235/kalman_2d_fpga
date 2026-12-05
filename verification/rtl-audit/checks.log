@@ -1,0 +1,41 @@
++ git diff --check
++ git diff --name-only dfa6c1b -- kalman_2d_fpga jtag_board_test uart_board_test archive
+kalman_2d_fpga/Makefile
++ git diff --exit-code dfa6c1b -- kalman_2d_fpga/rtl kalman_2d_fpga/tb jtag_board_test/rtl uart_board_test archive
++ git diff --numstat dfa6c1b -- kalman_2d_fpga/Makefile
+23	0	kalman_2d_fpga/Makefile
++ bash -n verification/rtl-audit/lint.sh
++ bash -n verification/rtl-audit/legacy-regression.sh
++ iverilog -V
++ sed -n 1p
+Icarus Verilog version 12.0 (stable) ()
++ verilator --version
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
++ yosys -V
+Yosys 0.33 (git sha1 2584903a060)
++ sha256sum kalman_2d_fpga/tb/vectors/fp_corner.hex
+b5aba2a2c1a35735090b1da0703827024703835133b734878972c7e1f4db2265  kalman_2d_fpga/tb/vectors/fp_corner.hex
++ rg 'Found and reported|exit=' verification/rtl-audit/yosys-core.log verification/rtl-audit/yosys-uart.log verification/rtl-audit/yosys-jtag.log
+verification/rtl-audit/yosys-uart.log:Found and reported 0 problems.
+verification/rtl-audit/yosys-uart.log:Found and reported 0 problems.
+verification/rtl-audit/yosys-uart.log:exit=0
+verification/rtl-audit/yosys-core.log:Found and reported 0 problems.
+verification/rtl-audit/yosys-core.log:Found and reported 0 problems.
+verification/rtl-audit/yosys-core.log:exit=0
+verification/rtl-audit/yosys-jtag.log:Found and reported 0 problems.
+verification/rtl-audit/yosys-jtag.log:Found and reported 0 problems.
+verification/rtl-audit/yosys-jtag.log:Found and reported 0 problems.
+verification/rtl-audit/yosys-jtag.log:exit=0
++ rg '^exit=|^FP summary|^ISSUE-001 summary|^FSM summary' verification/rtl-audit/audit-all.log verification/rtl-audit/fp-corner.log verification/rtl-audit/issue001.log verification/rtl-audit/core-fsm.log
+verification/rtl-audit/core-fsm.log:FSM summary failures=2
+verification/rtl-audit/core-fsm.log:exit=2
+verification/rtl-audit/issue001.log:ISSUE-001 summary failures=42
+verification/rtl-audit/issue001.log:exit=2
+verification/rtl-audit/fp-corner.log:FP summary count=16604 FTZ_oracle_mismatches=0
+verification/rtl-audit/fp-corner.log:exit=0
+verification/rtl-audit/audit-all.log:FP summary count=16604 FTZ_oracle_mismatches=0
+verification/rtl-audit/audit-all.log:ISSUE-001 summary failures=42
+verification/rtl-audit/audit-all.log:FSM summary failures=2
+verification/rtl-audit/audit-all.log:exit=2
++ rg '16 gói, 0 lỗi' verification/rtl-audit/legacy-regression.log
+16 gói, 0 lỗi, thời gian vòng PC->FPGA->PC lớn nhất 2.599 ms

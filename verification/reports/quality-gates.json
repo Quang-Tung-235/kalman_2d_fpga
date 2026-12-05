@@ -1,0 +1,76 @@
+{
+ "baseline": "dfa6c1b",
+ "date": "2026-12-04",
+ "GATE-00": {
+  "status": "PASS",
+  "evidence": "archive_check.py verify: 780 entries, 0 diffs"
+ },
+ "GATE-02": {
+  "status": "PASS",
+  "evidence": "EXP-0001 full-matrix ref vs kf_model_v2 9.1e-13"
+ },
+ "GATE-06": {
+  "status": "PASS",
+  "evidence": "make fp + fp-corner (contract: FTZ, canonical NaN)"
+ },
+ "GATE-08": {
+  "status": "PASS",
+  "evidence": "core-fsm, issue001 after EXP-0003"
+ },
+ "GATE-09": {
+  "status": "PASS",
+  "evidence": "RTL vs kalman_hw_f32 bit-exact 9 scenarios"
+ },
+ "GATE-10": {
+  "status": "PASS",
+  "evidence": "EXP-0001/0007"
+ },
+ "GATE-13": {
+  "status": "BLOCKED",
+  "evidence": "no Quartus on host"
+ },
+ "GATE-14": {
+  "status": "BLOCKED",
+  "evidence": "no Quartus on host"
+ },
+ "GATE-16": {
+  "status": "PASS(sim)",
+  "evidence": "make top 16 packets 0 errors"
+ },
+ "GATE-17": {
+  "status": "NOT_RUN",
+  "evidence": "JTAG sim only, historical"
+ },
+ "GATE-18": {
+  "status": "BLOCKED",
+  "evidence": "no board on host"
+ },
+ "GATE-03": {
+  "status": "PASS",
+  "evidence": "EXP-0001 cross-check; EXP-0007 2.3e-10 heldout"
+ },
+ "GATE-04": {
+  "status": "PASS",
+  "evidence": "dataset sha256 in EXP-0001/EXP-0007 manifests"
+ },
+ "GATE-11": {
+  "status": "FAIL",
+  "evidence": "ISSUE-009 outlier_during_reacquisition regression vs V1"
+ },
+ "GATE-12": {
+  "status": "PASS",
+  "evidence": "1716/1716, top 16/0, jtag sim 400/400"
+ },
+ "GATE-15": {
+  "status": "NOT_RUN",
+  "evidence": "needs Quartus"
+ },
+ "GATE-19": {
+  "status": "PASS(reduced)",
+  "evidence": "Claude reviewed all Codex tasks; Antigravity unavailable (ISSUE-002)"
+ },
+ "GATE-20": {
+  "status": "PASS for EXP-0003 robustness fix only",
+  "evidence": "SIMULATION_VERIFIED"
+ }
+}

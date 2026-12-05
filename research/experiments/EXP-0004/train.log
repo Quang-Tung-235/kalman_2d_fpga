@@ -1,0 +1,7 @@
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/candidates/study.py train
+H0 coarse 576 configurations: {'settings': {'q': 0.75, 'PV0': 62.5, 'GATE': 75.0, 'MAX_REJ': 2}, 'score': 1.0}
+DEV base scores={'h0': 0.9992308746587677, 'h1_v2': 1.0372810202548919, 'h1_h0': 1.0368116969307406}, H2 base=h0, H2 chosen=h2_a4_t6, scores={'h2_a2_t6': 0.9981214790392001, 'h2_a2_t9.2': 0.9986665882834237, 'h2_a2_t13.8': 0.9990546702636557, 'h2_a4_t6': 0.9979593322160824, 'h2_a4_t9.2': 0.9981677478247918, 'h2_a4_t13.8': 0.9988420957609029, 'h2_a8_t6': 1.0001679727999502, 'h2_a8_t9.2': 0.9983914842010958, 'h2_a8_t13.8': 0.9986588893523065}
+h0: froze h0 on DEV
+h1: froze h1_h0 on DEV
+h2: froze h2_a4_t6 on DEV
+exit=0

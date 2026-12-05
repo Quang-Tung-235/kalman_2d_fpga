@@ -1,0 +1,154 @@
+$ make -C kalman_2d_fpga issue001 core-fsm AUDIT=../verification/rtl-fix-0003
+make: Entering directory '/home/tung/kalman_2d_fpga/kalman_2d_fpga'
+iverilog -g2005 -Wall -s tb_issue001 -o ../verification/rtl-fix-0003/issue001.vvp rtl/core/*.v rtl/comm/*.v tb/tb_issue001.v
+vvp -n ../verification/rtl-fix-0003/issue001.vvp
+INPUT x_nan_control 0 3f800000 40000000 mv=1
+STATE x_nan_control 0 3f800000 00000000 40000000 00000000 gated=0 track=1 cycles=2
+INPUT x_nan_control 1 7fc12345 3f800000 mv=0
+STATE x_nan_control 1 3f800000 00000000 40000000 00000000 gated=0 track=1 cycles=56
+INPUT x_nan_control 2 40000000 3f800000 mv=1
+STATE x_nan_control 2 3fedcfcd 3eb810bc 3f923033 beb810bc gated=0 track=1 cycles=131
+INPUT x_nan_control 3 40000000 3f800000 mv=1
+STATE x_nan_control 3 4004b6ff 3e9c3fd4 3f6d2402 be9c3fd4 gated=0 track=1 cycles=131
+INPUT x_nan_control 4 40000000 3f800000 mv=1
+STATE x_nan_control 4 400a3f92 3e6d4e70 3f5701b9 be6d4e70 gated=0 track=1 cycles=131
+INPUT x_nan_control 5 40000000 3f800000 mv=1
+STATE x_nan_control 5 400bf72f 3e2e649b 3f502344 be2e649c gated=0 track=1 cycles=131
+INPUT x_nan_control 6 40000000 3f800000 mv=1
+STATE x_nan_control 6 400bd756 3dfc2484 3f50a2a7 bdfc2487 gated=0 track=1 cycles=131
+INPUT x_nan_control 7 40000000 3f800000 mv=1
+STATE x_nan_control 7 400ad2a6 3db2d629 3f54b567 bdb2d62a gated=0 track=1 cycles=131
+INPUT x_nan_control 8 40000000 3f800000 mv=1
+STATE x_nan_control 8 40096118 3d75ed92 3f5a7ba0 bd75ed91 gated=0 track=1 cycles=131
+INPUT x_nan_control 9 40000000 3f800000 mv=1
+STATE x_nan_control 9 4007c3e4 3d20a885 3f60f070 bd20a882 gated=0 track=1 cycles=131
+INPUT warm_y_nan 0 3f800000 40000000 mv=1
+STATE warm_y_nan 0 3f800000 00000000 40000000 00000000 gated=0 track=1 cycles=2
+INPUT warm_y_nan 1 3f800000 7fc12345 mv=1
+STATE warm_y_nan 1 3f800000 00000000 40000000 00000000 gated=0 track=1 cycles=56
+INPUT warm_y_nan 2 40000000 3f800000 mv=1
+STATE warm_y_nan 2 3fedcfcd 3eb810bc 3f923033 beb810bc gated=0 track=1 cycles=131
+INPUT warm_y_nan 3 40000000 3f800000 mv=1
+STATE warm_y_nan 3 4004b6ff 3e9c3fd4 3f6d2402 be9c3fd4 gated=0 track=1 cycles=131
+INPUT warm_y_nan 4 40000000 3f800000 mv=1
+STATE warm_y_nan 4 400a3f92 3e6d4e70 3f5701b9 be6d4e70 gated=0 track=1 cycles=131
+INPUT warm_y_nan 5 40000000 3f800000 mv=1
+STATE warm_y_nan 5 400bf72f 3e2e649b 3f502344 be2e649c gated=0 track=1 cycles=131
+INPUT warm_y_nan 6 40000000 3f800000 mv=1
+STATE warm_y_nan 6 400bd756 3dfc2484 3f50a2a7 bdfc2487 gated=0 track=1 cycles=131
+INPUT warm_y_nan 7 40000000 3f800000 mv=1
+STATE warm_y_nan 7 400ad2a6 3db2d629 3f54b567 bdb2d62a gated=0 track=1 cycles=131
+INPUT warm_y_nan 8 40000000 3f800000 mv=1
+STATE warm_y_nan 8 40096118 3d75ed92 3f5a7ba0 bd75ed91 gated=0 track=1 cycles=131
+INPUT warm_y_nan 9 40000000 3f800000 mv=1
+STATE warm_y_nan 9 4007c3e4 3d20a885 3f60f070 bd20a882 gated=0 track=1 cycles=131
+INPUT warm_x_pinf 0 3f800000 40000000 mv=1
+STATE warm_x_pinf 0 3f800000 00000000 40000000 00000000 gated=0 track=1 cycles=2
+INPUT warm_x_pinf 1 7f800000 40000000 mv=1
+STATE warm_x_pinf 1 3f800000 00000000 40000000 00000000 gated=0 track=1 cycles=56
+INPUT warm_x_pinf 2 40000000 3f800000 mv=1
+STATE warm_x_pinf 2 3fedcfcd 3eb810bc 3f923033 beb810bc gated=0 track=1 cycles=131
+INPUT warm_x_pinf 3 40000000 3f800000 mv=1
+STATE warm_x_pinf 3 4004b6ff 3e9c3fd4 3f6d2402 be9c3fd4 gated=0 track=1 cycles=131
+INPUT warm_x_pinf 4 40000000 3f800000 mv=1
+STATE warm_x_pinf 4 400a3f92 3e6d4e70 3f5701b9 be6d4e70 gated=0 track=1 cycles=131
+INPUT warm_x_pinf 5 40000000 3f800000 mv=1
+STATE warm_x_pinf 5 400bf72f 3e2e649b 3f502344 be2e649c gated=0 track=1 cycles=131
+INPUT warm_x_pinf 6 40000000 3f800000 mv=1
+STATE warm_x_pinf 6 400bd756 3dfc2484 3f50a2a7 bdfc2487 gated=0 track=1 cycles=131
+INPUT warm_x_pinf 7 40000000 3f800000 mv=1
+STATE warm_x_pinf 7 400ad2a6 3db2d629 3f54b567 bdb2d62a gated=0 track=1 cycles=131
+INPUT warm_x_pinf 8 40000000 3f800000 mv=1
+STATE warm_x_pinf 8 40096118 3d75ed92 3f5a7ba0 bd75ed91 gated=0 track=1 cycles=131
+INPUT warm_x_pinf 9 40000000 3f800000 mv=1
+STATE warm_x_pinf 9 4007c3e4 3d20a885 3f60f070 bd20a882 gated=0 track=1 cycles=131
+INPUT warm_y_ninf 0 3f800000 40000000 mv=1
+STATE warm_y_ninf 0 3f800000 00000000 40000000 00000000 gated=0 track=1 cycles=2
+INPUT warm_y_ninf 1 3f800000 ff800000 mv=1
+STATE warm_y_ninf 1 3f800000 00000000 40000000 00000000 gated=0 track=1 cycles=56
+INPUT warm_y_ninf 2 40000000 3f800000 mv=1
+STATE warm_y_ninf 2 3fedcfcd 3eb810bc 3f923033 beb810bc gated=0 track=1 cycles=131
+INPUT warm_y_ninf 3 40000000 3f800000 mv=1
+STATE warm_y_ninf 3 4004b6ff 3e9c3fd4 3f6d2402 be9c3fd4 gated=0 track=1 cycles=131
+INPUT warm_y_ninf 4 40000000 3f800000 mv=1
+STATE warm_y_ninf 4 400a3f92 3e6d4e70 3f5701b9 be6d4e70 gated=0 track=1 cycles=131
+INPUT warm_y_ninf 5 40000000 3f800000 mv=1
+STATE warm_y_ninf 5 400bf72f 3e2e649b 3f502344 be2e649c gated=0 track=1 cycles=131
+INPUT warm_y_ninf 6 40000000 3f800000 mv=1
+STATE warm_y_ninf 6 400bd756 3dfc2484 3f50a2a7 bdfc2487 gated=0 track=1 cycles=131
+INPUT warm_y_ninf 7 40000000 3f800000 mv=1
+STATE warm_y_ninf 7 400ad2a6 3db2d629 3f54b567 bdb2d62a gated=0 track=1 cycles=131
+INPUT warm_y_ninf 8 40000000 3f800000 mv=1
+STATE warm_y_ninf 8 40096118 3d75ed92 3f5a7ba0 bd75ed91 gated=0 track=1 cycles=131
+INPUT warm_y_ninf 9 40000000 3f800000 mv=1
+STATE warm_y_ninf 9 4007c3e4 3d20a885 3f60f070 bd20a882 gated=0 track=1 cycles=131
+INPUT cold_y_nan 1 3f800000 7fc12345 mv=1
+STATE cold_y_nan 1 00000000 00000000 00000000 00000000 gated=0 track=0 cycles=2
+INPUT cold_y_nan 2 40000000 3f800000 mv=1
+STATE cold_y_nan 2 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=2
+INPUT cold_y_nan 3 40000000 3f800000 mv=1
+STATE cold_y_nan 3 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_nan 4 40000000 3f800000 mv=1
+STATE cold_y_nan 4 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_nan 5 40000000 3f800000 mv=1
+STATE cold_y_nan 5 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_nan 6 40000000 3f800000 mv=1
+STATE cold_y_nan 6 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_nan 7 40000000 3f800000 mv=1
+STATE cold_y_nan 7 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_nan 8 40000000 3f800000 mv=1
+STATE cold_y_nan 8 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_nan 9 40000000 3f800000 mv=1
+STATE cold_y_nan 9 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_x_pinf 1 7f800000 40000000 mv=1
+STATE cold_x_pinf 1 00000000 00000000 00000000 00000000 gated=0 track=0 cycles=2
+INPUT cold_x_pinf 2 40000000 3f800000 mv=1
+STATE cold_x_pinf 2 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=2
+INPUT cold_x_pinf 3 40000000 3f800000 mv=1
+STATE cold_x_pinf 3 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_x_pinf 4 40000000 3f800000 mv=1
+STATE cold_x_pinf 4 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_x_pinf 5 40000000 3f800000 mv=1
+STATE cold_x_pinf 5 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_x_pinf 6 40000000 3f800000 mv=1
+STATE cold_x_pinf 6 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_x_pinf 7 40000000 3f800000 mv=1
+STATE cold_x_pinf 7 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_x_pinf 8 40000000 3f800000 mv=1
+STATE cold_x_pinf 8 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_x_pinf 9 40000000 3f800000 mv=1
+STATE cold_x_pinf 9 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_ninf 1 3f800000 ff800000 mv=1
+STATE cold_y_ninf 1 00000000 00000000 00000000 00000000 gated=0 track=0 cycles=2
+INPUT cold_y_ninf 2 40000000 3f800000 mv=1
+STATE cold_y_ninf 2 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=2
+INPUT cold_y_ninf 3 40000000 3f800000 mv=1
+STATE cold_y_ninf 3 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_ninf 4 40000000 3f800000 mv=1
+STATE cold_y_ninf 4 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_ninf 5 40000000 3f800000 mv=1
+STATE cold_y_ninf 5 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_ninf 6 40000000 3f800000 mv=1
+STATE cold_y_ninf 6 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_ninf 7 40000000 3f800000 mv=1
+STATE cold_y_ninf 7 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_ninf 8 40000000 3f800000 mv=1
+STATE cold_y_ninf 8 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+INPUT cold_y_ninf 9 40000000 3f800000 mv=1
+STATE cold_y_ninf 9 40000000 00000000 3f800000 00000000 gated=0 track=1 cycles=131
+ISSUE-001 summary failures=0
+tb/tb_issue001.v:123: $finish called at 79460000 (1ps)
+iverilog -g2005 -Wall -s tb_core_fsm -o ../verification/rtl-fix-0003/core-fsm.vvp rtl/core/*.v tb/tb_core_fsm.v
+vvp -n ../verification/rtl-fix-0003/core-fsm.vvp
+PASS earliest legal restart and ignored busy start
+PASS reset during active divide, no stale done, fresh init and full update
+PASS GATE=0/+Inf/NaN disables gating, finite default threshold gates
+Y NaN cycles=56 gated=0 rej_cnt=1 state_y=00000000
+wrap sample=255 gated=1 rej_cnt=255 d2=3df977b2
+wrap sample=256 gated=1 rej_cnt=256 d2=3df70883
+finite overflow gated=1 rej_cnt=256 d2=7f800000 cycles=102
+wrap sample=257 gated=0 rej_cnt=0 d2=3df242ba
+FSM summary failures=0
+tb/tb_core_fsm.v:207: $finish called at 272480000 (1ps)
+make: Leaving directory '/home/tung/kalman_2d_fpga/kalman_2d_fpga'
+exit=0

@@ -1,0 +1,35 @@
+{
+  "split": "dev",
+  "numpy": "2.5.5",
+  "seeds": [
+    0,
+    1
+  ],
+  "sha256": "f439048bc0ca526512215b65efed20143c5ff48c058278a28919455ed4ae57f2",
+  "scenarios": {
+    "tc02_cv": "763083486ffc6584d7520a8fbd0ed61f7473aa078bdd7a8fee78ba06165c8606",
+    "tc03_zigzag": "f1e479854aa0fcb5f14f50eca5b6d5c252bb06fa577aafe173f60c93e3bb2397",
+    "tc04_occlusion": "02e273f2b9a4c5a7e828b505bb6e9d40ccffd0baf9774feb0629c352b687f34f",
+    "tc05_outlier": "1a3b6d9173554ea956c5e1343a7333070b6dd2c8177752fb21c25ccb7dd333d9",
+    "tc06_circle": "016c2b7c3a75b0b256a87a6bdc6bec641e6655eb35196045e1ed559e91bd939c",
+    "tc07_uart": "84e4a29d8b468b0ea4a5965276c6ee47ba4f068bf25ec4798fd2fdb57aedf864",
+    "tc08_turn_occl": "c2afdc8be265fc7373240adae14ddb3f4078bd0c283418b461bb44970d626a14",
+    "tc09_circle_outlier": "ae62b3132c999a0a407455e0a18069965b6caeb44118e0b4ef3c583fd5da4bce",
+    "tc10_accel": "ab6cbb4b1c05d358235ffd9ed42273f1485a04fb176528631171ee83f0d5ea0b",
+    "tc11_long": "1582ef561cd1235a156dab824f744bb6b4a976217462bb37b3929eac12440148"
+  },
+  "fixed_measurement_file_sha256": {
+    "tc02_cv": "110bb445e0e2cb6bd027366f273c9acc4122fa02ec468c713d640498cc462c81",
+    "tc03_zigzag": "2c26a4c1c614aff15637ba6ce93b065e3cc45da040c81a45495e783623a71765",
+    "tc04_occlusion": "a76d057e81bc155fbb57cd791ce376ddb9661771cebb17f36d9d034046d91234",
+    "tc05_outlier": "36d0065a43f3dfa348f8427fe41a20416d238744397de5a0a90a62ed26bb14b5",
+    "tc06_circle": "9dbde1782163147faf339347bf088e69fb97c02c252dda01d5e4f72b30fe3d02",
+    "tc07_uart": "fd132d33b98a7bf03bdfd6c16086189177f5fae41e4e5b7c903d0d0e1c79fc5d",
+    "tc08_turn_occl": "3ef6d326faa6acccf1f25f48d38befcbf23d60520c4c5da38dbc686920d40003",
+    "tc09_circle_outlier": "804dfccd4a070242318828bfb110fe6c521254155f1cf6b8bfca12fff4ccf2ee",
+    "tc10_accel": "82e1e2abe8cc6429575b9218a33c4ff9ae3c1bb8023a6bf2ac13f01d2051e39d",
+    "tc11_long": "0e53bbbf644a1f190f9a5964abebc1ae17e9d37ea3d579c7ab9f2f456ffdd42e"
+  },
+  "fixed_dataset_sha256": "7ca8ad30c812d6d45c5ed738a5d1364eb1ef5c69d20100d7886e76cc6e7ae71a",
+  "v2_parameter_file_sha256": "499afb610c55d8f98a5d700976983967543fb5fbc7b534ca2feab3a6ae987519"
+}

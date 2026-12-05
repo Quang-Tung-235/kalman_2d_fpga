@@ -1,0 +1,9 @@
+$ .venv/bin/python research/experiments/EXP-0007/render.py
+PASS manifest and recorded state tolerance, seed counts, and saved metrics
+Rendered from saved results with no filter calls
+PASS manifest and recorded state tolerance, seed counts, and saved metrics
+Rendered from saved results with no filter calls
+research/experiments/EXP-0007/dataset.json: OK
+research/experiments/EXP-0007/metrics.json: OK
+research/experiments/EXP-0007/summary.md: OK
+exit=0

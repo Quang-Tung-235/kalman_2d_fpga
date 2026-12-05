@@ -1,0 +1,143 @@
+# do sim/run_core.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 10:02:47 on Oct 26,2026
+# vlog rtl/core/fp32_add.v rtl/core/fp32_div.v rtl/core/fp32_mul.v rtl/core/kalman_core.v rtl/core/mat_add.v rtl/core/mat_mul.v rtl/core/positional_transform.v tb/tb_kalman_core.v 
+# -- Compiling module fp32_add
+# -- Compiling module fp32_div
+# -- Compiling module fp32_mul
+# -- Compiling module kalman_core
+# -- Compiling module mat_add
+# -- Compiling module mat_mul
+# -- Compiling module positional_transform
+# -- Compiling module tb_kalman_core
+# 
+# Top level modules:
+# 	tb_kalman_core
+# End time: 10:02:47 on Oct 26,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -c -onfinish stop work.tb_kalman_core "+MEAS=tb/vectors/tc02_cv_meas.hex" "+OUT=tb/vectors/tc02_cv_hw.txt" "+N=60" 
+# Start time: 10:02:47 on Oct 26,2026
+# Loading work.tb_kalman_core
+# Loading work.kalman_core
+# Loading work.positional_transform
+# Loading work.mat_mul
+# Loading work.fp32_mul
+# Loading work.fp32_add
+# Loading work.mat_add
+# Loading work.fp32_div
+# 60 mẫu | chu kỳ/mẫu: min 152, max 152, TB 152 | thanh ghi cycles = 152
+# Chu kỳ theo bước (cộng dồn / số mẫu):
+#   bước 1: 25
+#   bước 2: 29
+#   bước 3: 14
+#   bước 4: 29
+#   bước 5: 13
+#   bước 6: 11
+#   bước 7: 30
+# ** Note: $finish    : tb/tb_kalman_core.v(77)
+#    Time: 186200 ns  Iteration: 1  Instance: /tb_kalman_core
+# Break in Module tb_kalman_core at tb/tb_kalman_core.v line 77
+# Stopped at tb/tb_kalman_core.v line 77
+# End time: 10:02:48 on Oct 26,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim -c -onfinish stop work.tb_kalman_core "+MEAS=tb/vectors/tc03_zigzag_meas.hex" "+OUT=tb/vectors/tc03_zigzag_hw.txt" "+N=80" 
+# Start time: 10:02:48 on Oct 26,2026
+# Loading work.tb_kalman_core
+# Loading work.kalman_core
+# Loading work.positional_transform
+# Loading work.mat_mul
+# Loading work.fp32_mul
+# Loading work.fp32_add
+# Loading work.mat_add
+# Loading work.fp32_div
+# 80 mẫu | chu kỳ/mẫu: min 152, max 152, TB 152 | thanh ghi cycles = 152
+# Chu kỳ theo bước (cộng dồn / số mẫu):
+#   bước 1: 25
+#   bước 2: 29
+#   bước 3: 14
+#   bước 4: 29
+#   bước 5: 13
+#   bước 6: 11
+#   bước 7: 30
+# ** Note: $finish    : tb/tb_kalman_core.v(77)
+#    Time: 248200 ns  Iteration: 1  Instance: /tb_kalman_core
+# Break in Module tb_kalman_core at tb/tb_kalman_core.v line 77
+# Stopped at tb/tb_kalman_core.v line 77
+# End time: 10:02:49 on Oct 26,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim -c -onfinish stop work.tb_kalman_core "+MEAS=tb/vectors/tc04_occlusion_meas.hex" "+OUT=tb/vectors/tc04_occlusion_hw.txt" "+N=80" 
+# Start time: 10:02:49 on Oct 26,2026
+# Loading work.tb_kalman_core
+# Loading work.kalman_core
+# Loading work.positional_transform
+# Loading work.mat_mul
+# Loading work.fp32_mul
+# Loading work.fp32_add
+# Loading work.mat_add
+# Loading work.fp32_div
+# 80 mẫu | chu kỳ/mẫu: min 56, max 152, TB 134 | thanh ghi cycles = 152
+# Chu kỳ theo bước (cộng dồn / số mẫu):
+#   bước 1: 25
+#   bước 2: 29
+#   bước 3: 11
+#   bước 4: 23
+#   bước 5: 10
+#   bước 6: 8
+#   bước 7: 24
+# ** Note: $finish    : tb/tb_kalman_core.v(77)
+#    Time: 219400 ns  Iteration: 1  Instance: /tb_kalman_core
+# Break in Module tb_kalman_core at tb/tb_kalman_core.v line 77
+# Stopped at tb/tb_kalman_core.v line 77
+# End time: 10:02:51 on Oct 26,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0
+# vsim -c -onfinish stop work.tb_kalman_core "+MEAS=tb/vectors/tc05_outlier_meas.hex" "+OUT=tb/vectors/tc05_outlier_hw.txt" "+N=60" 
+# Start time: 10:02:51 on Oct 26,2026
+# Loading work.tb_kalman_core
+# Loading work.kalman_core
+# Loading work.positional_transform
+# Loading work.mat_mul
+# Loading work.fp32_mul
+# Loading work.fp32_add
+# Loading work.mat_add
+# Loading work.fp32_div
+# 60 mẫu | chu kỳ/mẫu: min 152, max 152, TB 152 | thanh ghi cycles = 152
+# Chu kỳ theo bước (cộng dồn / số mẫu):
+#   bước 1: 25
+#   bước 2: 29
+#   bước 3: 14
+#   bước 4: 29
+#   bước 5: 13
+#   bước 6: 11
+#   bước 7: 30
+# ** Note: $finish    : tb/tb_kalman_core.v(77)
+#    Time: 186200 ns  Iteration: 1  Instance: /tb_kalman_core
+# Break in Module tb_kalman_core at tb/tb_kalman_core.v line 77
+# Stopped at tb/tb_kalman_core.v line 77
+# End time: 10:02:52 on Oct 26,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim -c -onfinish stop work.tb_kalman_core "+MEAS=tb/vectors/tc06_circle_meas.hex" "+OUT=tb/vectors/tc06_circle_hw.txt" "+N=120" 
+# Start time: 10:02:52 on Oct 26,2026
+# Loading work.tb_kalman_core
+# Loading work.kalman_core
+# Loading work.positional_transform
+# Loading work.mat_mul
+# Loading work.fp32_mul
+# Loading work.fp32_add
+# Loading work.mat_add
+# Loading work.fp32_div
+# 120 mẫu | chu kỳ/mẫu: min 152, max 152, TB 152 | thanh ghi cycles = 152
+# Chu kỳ theo bước (cộng dồn / số mẫu):
+#   bước 1: 25
+#   bước 2: 29
+#   bước 3: 14
+#   bước 4: 29
+#   bước 5: 13
+#   bước 6: 11
+#   bước 7: 30
+# ** Note: $finish    : tb/tb_kalman_core.v(77)
+#    Time: 372200 ns  Iteration: 1  Instance: /tb_kalman_core
+# Break in Module tb_kalman_core at tb/tb_kalman_core.v line 77
+# Stopped at tb/tb_kalman_core.v line 77
+# End time: 10:02:54 on Oct 26,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0

@@ -1,0 +1,55 @@
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/experiments/EXP-0007/package_check.py
+STALE outside original drive jtag_board_test/quartus/io_test/io_test.qsf -> F:/kalman_2d_fpga/jtag_board_test/quartus/../rtl/hex7seg.v
+STALE outside original drive jtag_board_test/quartus/io_test/io_test.qsf -> F:/kalman_2d_fpga/jtag_board_test/quartus/../rtl/board_io_test_top.v
+STALE outside original drive jtag_board_test/quartus/kf_jtag/kf_jtag.qsf -> F:/kalman_2d_fpga/kalman_2d_fpga/rtl/core/fp32_mul.v
+STALE outside original drive jtag_board_test/quartus/kf_jtag/kf_jtag.qsf -> F:/kalman_2d_fpga/kalman_2d_fpga/rtl/core/fp32_add.v
+STALE outside original drive jtag_board_test/quartus/kf_jtag/kf_jtag.qsf -> F:/kalman_2d_fpga/kalman_2d_fpga/rtl/core/fp32_div.v
+STALE outside original drive jtag_board_test/quartus/kf_jtag/kf_jtag.qsf -> F:/kalman_2d_fpga/kalman_2d_fpga/rtl/core/mat_mul.v
+STALE outside original drive jtag_board_test/quartus/kf_jtag/kf_jtag.qsf -> F:/kalman_2d_fpga/kalman_2d_fpga/rtl/core/mat_add.v
+STALE outside original drive jtag_board_test/quartus/kf_jtag/kf_jtag.qsf -> F:/kalman_2d_fpga/kalman_2d_fpga/rtl/core/positional_transform.v
+STALE outside original drive jtag_board_test/quartus/kf_jtag/kf_jtag.qsf -> F:/kalman_2d_fpga/kalman_2d_fpga/rtl/core/kalman_core.v
+STALE outside original drive jtag_board_test/quartus/kf_jtag/kf_jtag.qsf -> F:/kalman_2d_fpga/jtag_board_test/quartus/../rtl/hex7seg.v
+STALE outside original drive jtag_board_test/quartus/kf_jtag/kf_jtag.qsf -> F:/kalman_2d_fpga/jtag_board_test/quartus/../rtl/kf_jtag_top.v
+$ (cd /tmp/tmpsgfsloto/kalman_2d_fpga/quartus && tclsh /home/tung/kalman_2d_fpga/research/experiments/EXP-0007/trace-project.tcl create_project.tcl)
+CONFIG	kalman_de2i_150	kalman_top	EP4CGX150DF31C7
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_mul.v
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_add.v
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_div.v
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/mat_mul.v
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/mat_add.v
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/positional_transform.v
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/kalman_core.v
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/comm/uart_rx.v
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/comm/uart_tx.v
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/comm/packet_parser.v
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/comm/packet_builder.v
+RTL	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/top/kalman_top.v
+SDC	kalman_de2i_150	/tmp/tmpsgfsloto/kalman_2d_fpga/quartus/kalman_de2i_150.sdc
+$ (cd /tmp/tmpsgfsloto/kalman_2d_fpga/quartus && iverilog -g2001 -Wall -tnull -s kalman_top /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_mul.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_add.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_div.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/mat_mul.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/mat_add.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/positional_transform.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/kalman_core.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/comm/uart_rx.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/comm/uart_tx.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/comm/packet_parser.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/comm/packet_builder.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/top/kalman_top.v)
+PASS kalman_de2i_150 regenerated source list and Verilog-2001 elaboration (12 files)
+$ (cd /tmp/tmpsgfsloto/jtag_board_test/quartus && tclsh /home/tung/kalman_2d_fpga/research/experiments/EXP-0007/trace-project.tcl create_projects.tcl)
+CONFIG	io_test	board_io_test_top	EP4CGX150DF31C7
+RTL	io_test	/tmp/tmpsgfsloto/jtag_board_test/rtl/hex7seg.v
+RTL	io_test	/tmp/tmpsgfsloto/jtag_board_test/rtl/board_io_test_top.v
+SDC	io_test	/tmp/tmpsgfsloto/jtag_board_test/quartus/jtag_test.sdc
+Da tao project /tmp/tmpsgfsloto/jtag_board_test/quartus/io_test/io_test.qpf
+CONFIG	kf_jtag	kf_jtag_top	EP4CGX150DF31C7
+RTL	kf_jtag	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_mul.v
+RTL	kf_jtag	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_add.v
+RTL	kf_jtag	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_div.v
+RTL	kf_jtag	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/mat_mul.v
+RTL	kf_jtag	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/mat_add.v
+RTL	kf_jtag	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/positional_transform.v
+RTL	kf_jtag	/tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/kalman_core.v
+RTL	kf_jtag	/tmp/tmpsgfsloto/jtag_board_test/rtl/hex7seg.v
+RTL	kf_jtag	/tmp/tmpsgfsloto/jtag_board_test/rtl/kf_jtag_top.v
+SDC	kf_jtag	/tmp/tmpsgfsloto/jtag_board_test/quartus/jtag_test.sdc
+Da tao project /tmp/tmpsgfsloto/jtag_board_test/quartus/kf_jtag/kf_jtag.qpf
+$ (cd /tmp/tmpsgfsloto/jtag_board_test/quartus/io_test && iverilog -g2001 -Wall -tnull -s board_io_test_top /tmp/tmpsgfsloto/jtag_board_test/rtl/hex7seg.v /tmp/tmpsgfsloto/jtag_board_test/rtl/board_io_test_top.v /home/tung/kalman_2d_fpga/jtag_board_test/sim/altsource_probe_stub.v)
+PASS io_test regenerated source list and Verilog-2001 elaboration (2 files)
+$ (cd /tmp/tmpsgfsloto/jtag_board_test/quartus/kf_jtag && iverilog -g2001 -Wall -tnull -s kf_jtag_top /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_mul.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_add.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/fp32_div.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/mat_mul.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/mat_add.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/positional_transform.v /tmp/tmpsgfsloto/kalman_2d_fpga/rtl/core/kalman_core.v /tmp/tmpsgfsloto/jtag_board_test/rtl/hex7seg.v /tmp/tmpsgfsloto/jtag_board_test/rtl/kf_jtag_top.v /home/tung/kalman_2d_fpga/jtag_board_test/sim/altsource_probe_stub.v)
+PASS kf_jtag regenerated source list and Verilog-2001 elaboration (9 files)
+PASS rom_meas.hex, 400 rows, 21 hex digits/row
+PASS rom_exp.hex, 400 rows, 32 hex digits/row
+PASS build_v2.ps1 source, ROM and compile routes by static inspection
+exit=0

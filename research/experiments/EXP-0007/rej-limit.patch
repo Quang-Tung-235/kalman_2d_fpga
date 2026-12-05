@@ -1,0 +1,22 @@
+--- a/kalman_2d_fpga/rtl/core/kalman_core.v
++++ b/kalman_2d_fpga/rtl/core/kalman_core.v
+@@ -43,8 +43,8 @@
+ );
+     localparam [31:0] ONE  = 32'h3F800000;
+     localparam [31:0] ZERO = 32'h00000000;
+-    localparam [15:0] REJ_LIMIT = (MAX_REJ <= 0) ? 16'd0 :
+-                                  (MAX_REJ > 65535) ? 16'hffff : MAX_REJ[15:0];
++    localparam [31:0] REJ_LIMIT = (MAX_REJ <= 0) ? 32'd0 :
++                                  (MAX_REJ > 65535) ? 32'd65535 : MAX_REJ;
+ 
+     // ------------------------------------------------------------------
+     // Trạng thái FSM
+@@ -161,7 +161,7 @@
+     wire gate_en  = !GATE[31] && (GATE[30:0] != 31'd0) && (GATE[30:23] != 8'hFF);
+     wire d2_invalid = (d2[30:23] == 8'hFF);
+     wire d2_gt    = !d2[31] && (d2[30:0] > GATE[30:0]);
+-    wire do_gate  = gate_en && !d2_invalid && d2_gt && (rej_cnt < REJ_LIMIT);
++    wire do_gate  = gate_en && !d2_invalid && d2_gt && ({16'd0, rej_cnt} < REJ_LIMIT);
+ 
+     // Chốt tính hợp lệ cùng tọa độ khi nhận start, trước đường tính toán FP32.
+     wire sample_valid = meas_valid && (z_x[30:23] != 8'hFF) && (z_y[30:23] != 8'hFF);

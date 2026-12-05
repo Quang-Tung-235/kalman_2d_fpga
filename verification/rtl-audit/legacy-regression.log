@@ -1,0 +1,62 @@
+$ make -C kalman_2d_fpga core fp top
+make: Entering directory '/tmp/tmp.Hq9Rm569as/kalman_2d_fpga'
+iverilog -g2005 -Wall -o build_core.vvp rtl/core/*.v tb/tb_kalman_core.v
+60 mẫu | chu kỳ/mẫu: min 2, max 131, TB 128 | gated=0 | thanh ghi cycles = 131
+tc02_cv            [hw] mẫu=  60 | bit-exact FP32:   60/  60 | lệch float64 v2: max 3.33e-05 (tương đối 1.56e-06) | chu kỳ 131
+  RMSE đo → lọc trên mẫu có đo 10.19 → 6.50 px | RMSE lọc toàn bộ 6.50 px | pre_track 0 | bỏ 10 mẫu 10.40 → 6.29 px | max 16.66 px | p95 13.91 px | tệ hơn đo 16.67% | RMSE vận tốc 1.64 px/khung | gate 0 (hw)
+80 mẫu | chu kỳ/mẫu: min 2, max 131, TB 129 | gated=0 | thanh ghi cycles = 131
+tc03_zigzag        [hw] mẫu=  80 | bit-exact FP32:   80/  80 | lệch float64 v2: max 2.97e-05 (tương đối 1.09e-05) | chu kỳ 131
+  RMSE đo → lọc trên mẫu có đo 10.96 → 8.78 px | RMSE lọc toàn bộ 8.78 px | pre_track 0 | bỏ 10 mẫu 11.35 → 9.15 px | max 19.09 px | p95 16.65 px | tệ hơn đo 35.00% | RMSE vận tốc 3.63 px/khung | gate 0 (hw)
+80 mẫu | chu kỳ/mẫu: min 2, max 131, TB 115 | gated=0 | thanh ghi cycles = 131
+tc04_occlusion     [hw] mẫu=  80 | bit-exact FP32:   80/  80 | lệch float64 v2: max 1.07e-04 (tương đối 2.69e-06) | chu kỳ 131
+  RMSE đo → lọc trên mẫu có đo 10.37 → 6.52 px | RMSE lọc toàn bộ 7.03 px | pre_track 0 | bỏ 10 mẫu 10.38 → 6.91 px | max 17.65 px | p95 11.49 px | tệ hơn đo 20.00% | RMSE vận tốc 2.51 px/khung | gate 0 (hw)
+60 mẫu | chu kỳ/mẫu: min 2, max 131, TB 127 | gated=2 | thanh ghi cycles = 131
+tc05_outlier       [hw] mẫu=  60 | bit-exact FP32:   60/  60 | lệch float64 v2: max 4.23e-05 (tương đối 2.21e-06) | chu kỳ 131
+  RMSE đo → lọc trên mẫu có đo 40.05 → 7.17 px | RMSE lọc toàn bộ 7.17 px | pre_track 0 | bỏ 10 mẫu 43.61 → 6.28 px | max 19.88 px | p95 11.10 px | tệ hơn đo 28.33% | RMSE vận tốc 3.00 px/khung | gate 2 (hw)
+120 mẫu | chu kỳ/mẫu: min 2, max 131, TB 129 | gated=0 | thanh ghi cycles = 131
+tc06_circle        [hw] mẫu= 120 | bit-exact FP32:  120/ 120 | lệch float64 v2: max 3.66e-05 (tương đối 6.94e-06) | chu kỳ 131
+  RMSE đo → lọc trên mẫu có đo 9.74 → 5.87 px | RMSE lọc toàn bộ 5.87 px | pre_track 0 | bỏ 10 mẫu 9.45 → 5.29 px | max 21.02 px | p95 10.89 px | tệ hơn đo 25.83% | RMSE vận tốc 2.18 px/khung | gate 0 (hw)
+96 mẫu | chu kỳ/mẫu: min 2, max 131, TB 117 | gated=0 | thanh ghi cycles = 131
+tc08_turn_occl     [hw] mẫu=  96 | bit-exact FP32:   96/  96 | lệch float64 v2: max 4.33e-05 (tương đối 9.28e-06) | chu kỳ 131
+  RMSE đo → lọc trên mẫu có đo 10.67 → 8.50 px | RMSE lọc toàn bộ 11.49 px | pre_track 0 | bỏ 10 mẫu 10.78 → 11.82 px | max 44.84 px | p95 20.58 px | tệ hơn đo 37.04% | RMSE vận tốc 4.29 px/khung | gate 0 (hw)
+120 mẫu | chu kỳ/mẫu: min 2, max 131, TB 128 | gated=4 | thanh ghi cycles = 131
+tc09_circle_outlier [hw] mẫu= 120 | bit-exact FP32:  120/ 120 | lệch float64 v2: max 3.19e-05 (tương đối 6.63e-06) | chu kỳ 131
+  RMSE đo → lọc trên mẫu có đo 39.80 → 7.54 px | RMSE lọc toàn bộ 7.54 px | pre_track 0 | bỏ 10 mẫu 41.46 → 7.51 px | max 18.22 px | p95 12.65 px | tệ hơn đo 25.83% | RMSE vận tốc 2.07 px/khung | gate 4 (hw)
+100 mẫu | chu kỳ/mẫu: min 2, max 131, TB 129 | gated=0 | thanh ghi cycles = 131
+tc10_accel         [hw] mẫu= 100 | bit-exact FP32:  100/ 100 | lệch float64 v2: max 7.18e-05 (tương đối 1.12e-05) | chu kỳ 131
+  RMSE đo → lọc trên mẫu có đo 10.62 → 7.23 px | RMSE lọc toàn bộ 7.23 px | pre_track 0 | bỏ 10 mẫu 10.77 → 7.24 px | max 15.64 px | p95 12.11 px | tệ hơn đo 24.00% | RMSE vận tốc 2.41 px/khung | gate 0 (hw)
+1000 mẫu | chu kỳ/mẫu: min 2, max 131, TB 124 | gated=18 | thanh ghi cycles = 131
+tc11_long          [hw] mẫu=1000 | bit-exact FP32: 1000/1000 | lệch float64 v2: max 1.49e-04 (tương đối 2.95e-05) | chu kỳ 131
+  RMSE đo → lọc trên mẫu có đo 24.35 → 6.59 px | RMSE lọc toàn bộ 6.78 px | pre_track 0 | bỏ 10 mẫu 24.45 → 6.78 px | max 18.63 px | p95 11.78 px | tệ hơn đo 24.84% | RMSE vận tốc 2.43 px/khung | gate 18 (hw)
+iverilog -g2005 -Wall -o build_fp.vvp rtl/core/fp32_mul.v rtl/core/fp32_add.v rtl/core/fp32_div.v tb/tb_fp32_units.v
+vvp -n build_fp.vvp +FPVEC=tb/vectors/fp_vectors.hex
+------------------------------------------------
+fp32_mul : 40144 vector, 0 sai
+fp32_add : 200144 vector, 0 sai
+fp32_sub : 200144 vector, 0 sai
+fp32_div : 40144 vector, 0 sai
+------------------------------------------------
+tb/tb_fp32_units.v:74: $finish called at 58466840000 (1ps)
+iverilog -g2005 -Wall -o build_top.vvp rtl/core/*.v rtl/comm/*.v rtl/top/kalman_top.v tb/tb_kalman_top.v
+vvp -n build_top.vvp +MEAS=tb/vectors/tc07_uart_meas.hex +EXP=tb/vectors/tc07_uart_exp.hex +N=16
+mẫu  0  z=(41d7853f,422e4a21)  x̂=41d7853f vx=00000000 ŷ=422e4a21 vy=00000000  vòng 2.596 ms  LEDR[14]=0 chu kỳ=2
+mẫu  1  z=(41f30a36,42375b89)  x̂=41ea9507 vx=3faa2b7c ŷ=42349214 vy=3f604ae9  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu  2  z=(421ba727,420672de)  x̂=42117afe vx=4089fff0 ŷ=4215b9de vy=c066a5d0  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+Gói sai checksum bị bỏ qua: OK (LEDR[15] = 1)
+mẫu  3  z=(42590fb3,42323794)  x̂=424593e4 vx=40fd3180 ŷ=4222d494 vy=bf42d1dc  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu  4  z=(42816960,426bbc83)  x̂=42764ec6 vx=4115bb08 ŷ=424b9e7d vy=403cc272  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu  5  z=(4281552e,4251a5eb)  x̂=428757d4 vx=41067ab5 ŷ=425469d9 vy=402eb9b4  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu  6  z=(7fc00000,7fc00000)  x̂=4298272b vx=41067ab5 ŷ=425f5574 vy=402eb9b4  vòng 2.597 ms  LEDR[14]=1 chu kỳ=56
+mẫu  7  z=(7fc00000,7fc00000)  x̂=42a8f682 vx=41067ab5 ŷ=426a410f vy=402eb9b4  vòng 2.597 ms  LEDR[14]=1 chu kỳ=56
+mẫu  8  z=(7fc00000,7fc00000)  x̂=42b9c5d9 vx=41067ab5 ŷ=42752caa vy=402eb9b4  vòng 2.597 ms  LEDR[14]=1 chu kỳ=56
+mẫu  9  z=(42d90936,42a91a6e)  x̂=42d5b665 vx=41165506 ŷ=429fa999 vy=40b16cf8  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu 10  z=(430074bb,42a69018)  x̂=42f55455 vx=412939ce ŷ=42a88cf3 vy=40aaf0dc  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu 11  z=(43014c94,42af3f60)  x̂=43038468 vx=412396cf ŷ=42b17da2 vy=40a53d85  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu 12  z=(42fcafb7,42ad2625)  x̂=430788fd vx=410d32f4 ŷ=42b5e7dc vy=408fe90d  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu 13  z=(43105f47,42d254fd)  x̂=43105d64 vx=410d37a2 ŷ=42c68521 vy=40ad3043  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu 14  z=(4315926a,42e1bed0)  x̂=4317c6ec vx=41079ef6 ŷ=42d7c07c vy=40c68d1d  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu 15  z=(433219c6,42e2a3ca)  x̂=43273f39 vx=41238a53 ŷ=42e390ac vy=40c42bc7  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+------------------------------------------------
+16 gói, 0 lỗi, thời gian vòng PC->FPGA->PC lớn nhất 2.599 ms
+tb/tb_kalman_top.v:123: $finish called at 43139375282 (1ps)
+make: Leaving directory '/tmp/tmp.Hq9Rm569as/kalman_2d_fpga'

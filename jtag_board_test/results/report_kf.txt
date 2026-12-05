@@ -1,0 +1,15 @@
+Lõi Kalman trên DE2i-150, giao tiếp qua USB-Blaster (JTAG) — 2026-11-17 18:04
+
+[2A] PC điều khiển từng mẫu
+tc02_cv         mẫu= 60 | bit-exact so mô hình FP32:  60/ 60 | so ModelSim:  60/ 60 | số chu kỳ khớp mô phỏng:  60/ 60 | ĐẠT
+tc03_zigzag     mẫu= 80 | bit-exact so mô hình FP32:  80/ 80 | so ModelSim:  80/ 80 | số chu kỳ khớp mô phỏng:  80/ 80 | ĐẠT
+tc04_occlusion  mẫu= 80 | bit-exact so mô hình FP32:  80/ 80 | so ModelSim:  80/ 80 | số chu kỳ khớp mô phỏng:  80/ 80 | ĐẠT
+tc05_outlier    mẫu= 60 | bit-exact so mô hình FP32:  60/ 60 | so ModelSim:  60/ 60 | số chu kỳ khớp mô phỏng:  60/ 60 | ĐẠT
+tc06_circle     mẫu=120 | bit-exact so mô hình FP32: 120/120 | so ModelSim: 120/120 | số chu kỳ khớp mô phỏng: 120/120 | ĐẠT
+TỔNG: bit-exact 400/400 | số chu kỳ khớp mô phỏng 400/400
+Độ trễ đo bằng phần cứng @50 MHz: 56 chu kỳ (1.12 µs) x 15 mẫu, 152 chu kỳ (3.04 µs) x 385 mẫu
+Vòng PC->FPGA->PC qua JTAG: TB 6.0 ms/mẫu (tổng 6.4 s; giới hạn bởi USB-Blaster, không phải lõi)
+
+[2B] Tự kiểm tra trên chip
+Mẫu chạy: 400 | khớp bit: 400/400 | số chu kỳ khớp mô phỏng: 400/400 | ĐẠT
+Độ trễ/mẫu: min 56, max 152 chu kỳ | tổng 61401 clock = 1228.0 µs cho 400 mẫu (325728 mẫu/s)

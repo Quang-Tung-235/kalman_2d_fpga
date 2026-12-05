@@ -1,0 +1,1 @@
+2026-12-04T20:41:39+07:00 cycle=EXP-0007 purpose='final evaluation, no tuning' command=.venv/bin/python research/bench/run_bench.py --filters v1,v2 --split heldout --n 100 --out research/experiments/EXP-0007

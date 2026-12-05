@@ -1,0 +1,6 @@
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/experiments/EXP-0001/verify_harness.py
+PASS finite-pair validity, initialization, missing data and persistent gate limit
+PASS future-edit causality for both backends, Joseph covariance and replayed NIS
+PASS hand-computed M1–M9, reacquisition and paired bootstrap
+PASS output coverage, seeds, hash linkage, bootstrap count and HELD-OUT manifest
+exit=0

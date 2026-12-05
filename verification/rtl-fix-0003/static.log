@@ -1,0 +1,63 @@
+$ bash verification/rtl-fix-0003/static.sh
++ for scope in core uart jtag
++ files=(rtl/core/*.v)
++ case "$scope" in
++ top=kalman_core
++ lint_status=0
++ verilator --lint-only -Wall --top-module kalman_core rtl/core/fp32_add.v rtl/core/fp32_div.v rtl/core/fp32_mul.v rtl/core/kalman_core.v rtl/core/mat_add.v rtl/core/mat_mul.v rtl/core/positional_transform.v
++ lint_status=1
++ printf 'Verilator %s exit=%d\n' core 1
+Verilator core exit=1
++ diff -u /dev/fd/63 /dev/fd/62
+++ sed -nE 's/^(%Warning-[^:]+: .*):[0-9]+:[0-9]+: /\1: /p' ../verification/rtl-audit/lint-core.log
+++ sort
+++ sed -nE 's/^(%Warning-[^:]+: .*):[0-9]+:[0-9]+: /\1: /p' ../verification/rtl-fix-0003/lint-core.log
+++ sort
++ rg '^%Error' ../verification/rtl-fix-0003/lint-core.log
++ rg -v '^%Error: Exiting due to [0-9]+ warning\(s\)$'
++ rg -c '^%Warning-' ../verification/rtl-fix-0003/lint-core.log
+5
++ for scope in core uart jtag
++ files=(rtl/core/*.v)
++ case "$scope" in
++ top=kalman_top
++ files+=(rtl/comm/*.v rtl/top/kalman_top.v)
++ lint_status=0
++ verilator --lint-only -Wall --top-module kalman_top rtl/core/fp32_add.v rtl/core/fp32_div.v rtl/core/fp32_mul.v rtl/core/kalman_core.v rtl/core/mat_add.v rtl/core/mat_mul.v rtl/core/positional_transform.v rtl/comm/packet_builder.v rtl/comm/packet_parser.v rtl/comm/uart_rx.v rtl/comm/uart_tx.v rtl/top/kalman_top.v
++ lint_status=1
++ printf 'Verilator %s exit=%d\n' uart 1
+Verilator uart exit=1
++ diff -u /dev/fd/63 /dev/fd/62
+++ sed -nE 's/^(%Warning-[^:]+: .*):[0-9]+:[0-9]+: /\1: /p' ../verification/rtl-audit/lint-uart.log
+++ sort
+++ sed -nE 's/^(%Warning-[^:]+: .*):[0-9]+:[0-9]+: /\1: /p' ../verification/rtl-fix-0003/lint-uart.log
+++ sort
++ rg '^%Error' ../verification/rtl-fix-0003/lint-uart.log
++ rg -v '^%Error: Exiting due to [0-9]+ warning\(s\)$'
++ rg -c '^%Warning-' ../verification/rtl-fix-0003/lint-uart.log
+11
++ for scope in core uart jtag
++ files=(rtl/core/*.v)
++ case "$scope" in
++ top=kf_jtag_top
++ files+=("$jtag/rtl/kf_jtag_top.v" "$jtag/rtl/hex7seg.v" "$jtag/sim/altsource_probe_stub.v")
++ lint_status=0
++ verilator --lint-only -Wall --top-module kf_jtag_top rtl/core/fp32_add.v rtl/core/fp32_div.v rtl/core/fp32_mul.v rtl/core/kalman_core.v rtl/core/mat_add.v rtl/core/mat_mul.v rtl/core/positional_transform.v ../jtag_board_test/rtl/kf_jtag_top.v ../jtag_board_test/rtl/hex7seg.v ../jtag_board_test/sim/altsource_probe_stub.v
++ lint_status=1
++ printf 'Verilator %s exit=%d\n' jtag 1
+Verilator jtag exit=1
++ diff -u /dev/fd/63 /dev/fd/62
+++ sed -nE 's/^(%Warning-[^:]+: .*):[0-9]+:[0-9]+: /\1: /p' ../verification/rtl-audit/lint-jtag.log
+++ sort
+++ sed -nE 's/^(%Warning-[^:]+: .*):[0-9]+:[0-9]+: /\1: /p' ../verification/rtl-fix-0003/lint-jtag.log
+++ sort
++ rg '^%Error' ../verification/rtl-fix-0003/lint-jtag.log
++ rg -v '^%Error: Exiting due to [0-9]+ warning\(s\)$'
++ rg -c '^%Warning-' ../verification/rtl-fix-0003/lint-jtag.log
+22
++ iverilog -g2001 -Wall -tnull -s kalman_core rtl/core/fp32_add.v rtl/core/fp32_div.v rtl/core/fp32_mul.v rtl/core/kalman_core.v rtl/core/mat_add.v rtl/core/mat_mul.v rtl/core/positional_transform.v
++ yosys -p 'read_verilog rtl/core/*.v; synth -top kalman_core -run begin:fine; check -assert; stat'
++ rg 'Found and reported [0-9]+ problems' ../verification/rtl-fix-0003/yosys-core.log
+Found and reported 0 problems.
+Found and reported 0 problems.
+exit=0

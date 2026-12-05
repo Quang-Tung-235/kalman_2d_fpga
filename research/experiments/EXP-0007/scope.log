@@ -1,0 +1,8 @@
+$ git diff --check
+$ git diff --exit-code fdf351c -- kalman_2d_fpga/tb/vectors kalman_2d_fpga/quartus jtag_board_test archive specs
+$ sha256sum --check research/experiments/EXP-0007/results.sha256
+research/experiments/EXP-0007/dataset.json: OK
+research/experiments/EXP-0007/metrics.json: OK
+research/experiments/EXP-0007/summary.md: OK
+$ python3 verification/archive-integrity/archive_check.py verify
+GATE-00 archive integrity: PASS (780 entries; missing=0 added=0 changed=0)

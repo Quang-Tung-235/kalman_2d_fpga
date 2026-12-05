@@ -1,0 +1,5 @@
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/candidates/check.py
+PASS unmodified V2 equivalence and vectorized sweep's causal M1
+PASS gap-aware velocity, covariance formula and gate bypass on second valid pair
+PASS accepted-update trigger, one-predict lifetime over dropout, rejected-update and causality checks
+exit=0

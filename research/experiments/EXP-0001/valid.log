@@ -1,0 +1,5 @@
+$ .venv/bin/python research/bench/run_bench.py --filters v1,v2 --split valid --n 100 --out research/experiments/EXP-0001/valid
+valid: 100 paired runs per scenario, dataset sha256 a6340b6276549f71644e3f724e8de1d7ee75c5680b473197bdb6ce3371e1c591
+kf_model_v2: score=0.517514068162, CI=[0.5140824872206393, 0.5210386600033379], violations={}
+ref_fullmatrix: score=0.517514068162, CI=[0.5140824872206393, 0.5210386600033379], violations={}
+exit=0

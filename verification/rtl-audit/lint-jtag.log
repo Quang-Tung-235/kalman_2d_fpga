@@ -1,0 +1,95 @@
+cwd=/home/tung/kalman_2d_fpga/kalman_2d_fpga
+$ verilator --lint-only -Wall --top-module kf_jtag_top rtl/core/fp32_add.v rtl/core/fp32_div.v rtl/core/fp32_mul.v rtl/core/kalman_core.v rtl/core/mat_add.v rtl/core/mat_mul.v rtl/core/positional_transform.v ../jtag_board_test/rtl/kf_jtag_top.v ../jtag_board_test/rtl/hex7seg.v ../jtag_board_test/sim/altsource_probe_stub.v
+%Warning-DECLFILENAME: ../jtag_board_test/rtl/hex7seg.v:30:8: Filename 'hex7seg' does not match MODULE name: 'bin2bcd16'
+   30 | module bin2bcd16 (
+      |        ^~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.020
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-DECLFILENAME: ../jtag_board_test/sim/altsource_probe_stub.v:3:8: Filename 'altsource_probe_stub' does not match MODULE name: 'altsource_probe'
+    3 | module altsource_probe #(
+      |        ^~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: rtl/core/mat_mul.v:47:32: Operator ADD expects 32 or 6 bits on the RHS, but RHS's VARREF 'c' generates 2 bits.
+                                              : ... note: In instance 'kf_jtag_top.u_kf.u_mm2'
+   47 |             el = M[32 * (4 * r + c) +: 32];
+      |                                ^
+%Warning-UNUSEDSIGNAL: ../jtag_board_test/rtl/kf_jtag_top.v:33:24: Bits of signal are not used: 'KEY'[3:2]
+                                                                 : ... note: In instance 'kf_jtag_top'
+   33 |     input  wire [3:0]  KEY,
+      |                        ^~~
+%Warning-UNUSEDSIGNAL: ../jtag_board_test/rtl/kf_jtag_top.v:34:24: Bits of signal are not used: 'SW'[17:2]
+                                                                 : ... note: In instance 'kf_jtag_top'
+   34 |     input  wire [17:0] SW,
+      |                        ^~
+%Warning-UNUSEDSIGNAL: ../jtag_board_test/rtl/kf_jtag_top.v:49:18: Bits of signal are not used: 'in_src'[67:65]
+                                                                 : ... note: In instance 'kf_jtag_top'
+   49 |     wire [67:0]  in_src;
+      |                  ^~~~~~
+%Warning-UNUSEDSIGNAL: ../jtag_board_test/rtl/kf_jtag_top.v:51:18: Bits of signal are not used: 'ct_src'[3:2]
+                                                                 : ... note: In instance 'kf_jtag_top'
+   51 |     wire [3:0]   ct_src;
+      |                  ^~~~~~
+%Warning-UNUSEDSIGNAL: ../jtag_board_test/rtl/kf_jtag_top.v:53:18: Signal is not used: 'ou_src'
+                                                                 : ... note: In instance 'kf_jtag_top'
+   53 |     wire [3:0]   ou_src;
+      |                  ^~~~~~
+%Warning-UNUSEDSIGNAL: ../jtag_board_test/rtl/kf_jtag_top.v:105:17: Bits of signal are not used: 'm_q'[83:82]
+                                                                  : ... note: In instance 'kf_jtag_top'
+  105 |     reg [83:0]  m_q;
+      |                 ^~~
+%Warning-UNUSEDSIGNAL: ../jtag_board_test/rtl/kf_jtag_top.v:229:17: Bits of signal are not used: 'bcd_m'[19:12]
+                                                                  : ... note: In instance 'kf_jtag_top'
+  229 |     wire [19:0] bcd_m, bcd_l;
+      |                 ^~~~~
+%Warning-UNUSEDSIGNAL: ../jtag_board_test/rtl/kf_jtag_top.v:229:24: Bits of signal are not used: 'bcd_l'[19:16]
+                                                                  : ... note: In instance 'kf_jtag_top'
+  229 |     wire [19:0] bcd_m, bcd_l;
+      |                        ^~~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:148:31: Signal is not used: 'Hx_f'
+                                                    : ... note: In instance 'kf_jtag_top.u_kf'
+  148 |     wire [511:0] PHt_f, KH_f, Hx_f;
+      |                               ^~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:170:18: Bits of signal are not used: 'mm1_ot'[3:2]
+                                                    : ... note: In instance 'kf_jtag_top.u_kf'
+  170 |     wire [6:0]   mm1_ot, mm2_ot;
+      |                  ^~~~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:171:25: Signal is not used: 'a2_ov'
+                                                    : ... note: In instance 'kf_jtag_top.u_kf'
+  171 |     wire         a1_ov, a2_ov, a3_ov;
+      |                         ^~~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:173:18: Bits of signal are not used: 'a2_y'[127:64]
+                                                    : ... note: In instance 'kf_jtag_top.u_kf'
+  173 |     wire [127:0] a2_y, a3_y;
+      |                  ^~~~
+%Warning-UNUSEDPARAM: ../jtag_board_test/sim/altsource_probe_stub.v:4:15: Parameter is not used: 'sld_auto_instance_index'
+                                                                        : ... note: In instance 'kf_jtag_top.u_kfin'
+    4 |     parameter sld_auto_instance_index = "YES",
+      |               ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: ../jtag_board_test/sim/altsource_probe_stub.v:5:15: Parameter is not used: 'sld_instance_index'
+                                                                        : ... note: In instance 'kf_jtag_top.u_kfin'
+    5 |     parameter sld_instance_index = 0,
+      |               ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: ../jtag_board_test/sim/altsource_probe_stub.v:6:15: Parameter is not used: 'instance_id'
+                                                                        : ... note: In instance 'kf_jtag_top.u_kfin'
+    6 |     parameter instance_id = "NONE",
+      |               ^~~~~~~~~~~
+%Warning-UNUSEDPARAM: ../jtag_board_test/sim/altsource_probe_stub.v:9:15: Parameter is not used: 'source_initial_value'
+                                                                        : ... note: In instance 'kf_jtag_top.u_kfin'
+    9 |     parameter source_initial_value = "0",
+      |               ^~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: ../jtag_board_test/sim/altsource_probe_stub.v:10:15: Parameter is not used: 'enable_metastability'
+                                                                         : ... note: In instance 'kf_jtag_top.u_kfin'
+   10 |     parameter enable_metastability = "NO"
+      |               ^~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: ../jtag_board_test/sim/altsource_probe_stub.v:12:36: Signal is not used: 'probe'
+                                                                          : ... note: In instance 'kf_jtag_top.u_kfin'
+   12 |     input  wire [probe_width-1:0]  probe,
+      |                                    ^~~~~
+%Warning-SYNCASYNCNET: ../jtag_board_test/rtl/kf_jtag_top.v:33:24: Signal flopped as both synchronous and async: 'KEY'
+                       ../jtag_board_test/rtl/kf_jtag_top.v:44:14: ... Location of async usage
+   44 |         if (!KEY[0]) rst_sync <= 2'b00;
+      |              ^~~
+                       ../jtag_board_test/rtl/kf_jtag_top.v:84:37: ... Location of sync usage
+   84 |             key1_s <= {key1_s[1:0], KEY[1]};
+      |                                     ^~~
+%Error: Exiting due to 22 warning(s)
+exit=1

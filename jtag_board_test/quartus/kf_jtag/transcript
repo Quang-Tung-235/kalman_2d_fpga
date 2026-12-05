@@ -1,0 +1,17 @@
+# do ../../sim/run_sim.do
+# ../../../kalman_2d_fpga/rtl/core
+# ../../rtl
+# ../../sim
+# Model Technology ModelSim - Intel FPGA Edition vmap 2020.1 Lib Mapping Utility 2020.02 Feb 28 2020
+# vmap work ../../sim/work 
+# Copying C:/intelFPGA/20.1/modelsim_ase/win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# vsim -quiet -c work.tb_kf_jtag_top 
+# Start time: 17:36:23 on Nov 17,2026
+# SELFTEST: n_done=400 n_match=400 n_latok=400 lat_min=56 lat_max=152 first_bad=ffff total_clk=61401 pass=1
+# HEX: [400P 152]  LEDG=000000010
+# HOST: 60 mau tc02, sai 0, lat cuoi = 152, cycles core = 152, magic=c5
+# ** Note: $finish    : ../../sim/tb_kf_jtag_top.v(69)
+#    Time: 1429830 ns  Iteration: 0  Instance: /tb_kf_jtag_top
+# End time: 17:36:31 on Nov 17,2026, Elapsed time: 0:00:08
+# Errors: 0, Warnings: 0

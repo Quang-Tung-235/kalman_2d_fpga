@@ -1,0 +1,3 @@
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/bench/scenarios.py --held-out-manifest research/experiments/EXP-0001/held-out.json
+HELD-OUT input hash 5b7d28c4a2a0c98b788657355a1ac1c002844a491581c8f7b21f12e2f9442413 (0 filter runs)
+exit=0

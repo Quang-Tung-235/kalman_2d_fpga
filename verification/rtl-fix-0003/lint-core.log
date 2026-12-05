@@ -1,0 +1,23 @@
+%Warning-WIDTHEXPAND: rtl/core/mat_mul.v:47:32: Operator ADD expects 32 or 6 bits on the RHS, but RHS's VARREF 'c' generates 2 bits.
+                                              : ... note: In instance 'kalman_core.u_mm2'
+   47 |             el = M[32 * (4 * r + c) +: 32];
+      |                                ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.020
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:150:31: Signal is not used: 'Hx_f'
+                                                    : ... note: In instance 'kalman_core'
+  150 |     wire [511:0] PHt_f, KH_f, Hx_f;
+      |                               ^~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:175:18: Bits of signal are not used: 'mm1_ot'[3:2]
+                                                    : ... note: In instance 'kalman_core'
+  175 |     wire [6:0]   mm1_ot, mm2_ot;
+      |                  ^~~~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:176:25: Signal is not used: 'a2_ov'
+                                                    : ... note: In instance 'kalman_core'
+  176 |     wire         a1_ov, a2_ov, a3_ov;
+      |                         ^~~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:178:18: Bits of signal are not used: 'a2_y'[127:64]
+                                                    : ... note: In instance 'kalman_core'
+  178 |     wire [127:0] a2_y, a3_y;
+      |                  ^~~~
+%Error: Exiting due to 5 warning(s)

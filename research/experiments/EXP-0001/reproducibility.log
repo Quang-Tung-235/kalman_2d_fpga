@@ -1,0 +1,50 @@
+$ bash research/experiments/EXP-0001/reproduce.sh
++ for split in dev valid
++ out=research/experiments/EXP-0001/dev
+++ sha256sum research/experiments/EXP-0001/dev/dataset.json research/experiments/EXP-0001/dev/metrics.json research/experiments/EXP-0001/dev/summary.md
++ before='91da20b3cfd2fb3d5d4d8032548c82eeeb91da2fa1bbf6bbe88e5efc9bc3d272  research/experiments/EXP-0001/dev/dataset.json
+547183d0ac7ddd45ffcadbb10ce699f2f8ed7ccf5934da19105557557de3adca  research/experiments/EXP-0001/dev/metrics.json
+2087a10229bf1834d1426f044aa7dd2fdd3c3f09822683b002f66fcc192f8d8b  research/experiments/EXP-0001/dev/summary.md'
++ printf '%s\n' '91da20b3cfd2fb3d5d4d8032548c82eeeb91da2fa1bbf6bbe88e5efc9bc3d272  research/experiments/EXP-0001/dev/dataset.json
+547183d0ac7ddd45ffcadbb10ce699f2f8ed7ccf5934da19105557557de3adca  research/experiments/EXP-0001/dev/metrics.json
+2087a10229bf1834d1426f044aa7dd2fdd3c3f09822683b002f66fcc192f8d8b  research/experiments/EXP-0001/dev/summary.md'
+91da20b3cfd2fb3d5d4d8032548c82eeeb91da2fa1bbf6bbe88e5efc9bc3d272  research/experiments/EXP-0001/dev/dataset.json
+547183d0ac7ddd45ffcadbb10ce699f2f8ed7ccf5934da19105557557de3adca  research/experiments/EXP-0001/dev/metrics.json
+2087a10229bf1834d1426f044aa7dd2fdd3c3f09822683b002f66fcc192f8d8b  research/experiments/EXP-0001/dev/summary.md
++ .venv/bin/python research/bench/run_bench.py --filters v1,v2 --split dev --n 100 --out research/experiments/EXP-0001/dev
+dev: 100 paired runs per scenario, dataset sha256 82baeec4d389edc86c94e3495ce051daeb4722a546d26ab308099f0280ab86bc
+kf_model_v2: score=0.519404030441, CI=[0.516298099084215, 0.522486220779442], violations={}
+ref_fullmatrix: score=0.519404030441, CI=[0.5162980990842149, 0.522486220779442], violations={}
++ sha256sum --check
+research/experiments/EXP-0001/dev/dataset.json: OK
+research/experiments/EXP-0001/dev/metrics.json: OK
+research/experiments/EXP-0001/dev/summary.md: OK
++ for split in dev valid
++ out=research/experiments/EXP-0001/valid
+++ sha256sum research/experiments/EXP-0001/valid/dataset.json research/experiments/EXP-0001/valid/metrics.json research/experiments/EXP-0001/valid/summary.md
++ before='6d0d1f47e2cfffb798432d7d8fb503a4b0da4dc75231a2312e81efdc08720c3f  research/experiments/EXP-0001/valid/dataset.json
+ff029f4c323f7c5c8907ec313d34a5830cebb85c810b951f5d58f6d759993979  research/experiments/EXP-0001/valid/metrics.json
+0e0739a2cf1e5c73f6a9ab0f5cd427deed11415d8579c807e2ebfcf2b5fa0d27  research/experiments/EXP-0001/valid/summary.md'
++ printf '%s\n' '6d0d1f47e2cfffb798432d7d8fb503a4b0da4dc75231a2312e81efdc08720c3f  research/experiments/EXP-0001/valid/dataset.json
+ff029f4c323f7c5c8907ec313d34a5830cebb85c810b951f5d58f6d759993979  research/experiments/EXP-0001/valid/metrics.json
+0e0739a2cf1e5c73f6a9ab0f5cd427deed11415d8579c807e2ebfcf2b5fa0d27  research/experiments/EXP-0001/valid/summary.md'
+6d0d1f47e2cfffb798432d7d8fb503a4b0da4dc75231a2312e81efdc08720c3f  research/experiments/EXP-0001/valid/dataset.json
+ff029f4c323f7c5c8907ec313d34a5830cebb85c810b951f5d58f6d759993979  research/experiments/EXP-0001/valid/metrics.json
+0e0739a2cf1e5c73f6a9ab0f5cd427deed11415d8579c807e2ebfcf2b5fa0d27  research/experiments/EXP-0001/valid/summary.md
++ .venv/bin/python research/bench/run_bench.py --filters v1,v2 --split valid --n 100 --out research/experiments/EXP-0001/valid
+valid: 100 paired runs per scenario, dataset sha256 a6340b6276549f71644e3f724e8de1d7ee75c5680b473197bdb6ce3371e1c591
+kf_model_v2: score=0.517514068162, CI=[0.5140824872206393, 0.5210386600033379], violations={}
+ref_fullmatrix: score=0.517514068162, CI=[0.5140824872206393, 0.5210386600033379], violations={}
++ sha256sum --check
+research/experiments/EXP-0001/valid/dataset.json: OK
+research/experiments/EXP-0001/valid/metrics.json: OK
+research/experiments/EXP-0001/valid/summary.md: OK
+++ sha256sum research/experiments/EXP-0001/held-out.json
++ before='b628596b3a923aa7295be299598ac38a5a9df28034e9da430771612ea5b7e178  research/experiments/EXP-0001/held-out.json'
++ printf '%s\n' 'b628596b3a923aa7295be299598ac38a5a9df28034e9da430771612ea5b7e178  research/experiments/EXP-0001/held-out.json'
+b628596b3a923aa7295be299598ac38a5a9df28034e9da430771612ea5b7e178  research/experiments/EXP-0001/held-out.json
++ .venv/bin/python research/bench/scenarios.py --held-out-manifest research/experiments/EXP-0001/held-out.json
+HELD-OUT input hash 5b7d28c4a2a0c98b788657355a1ac1c002844a491581c8f7b21f12e2f9442413 (0 filter runs)
++ sha256sum --check
+research/experiments/EXP-0001/held-out.json: OK
+exit=0

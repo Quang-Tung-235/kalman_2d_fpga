@@ -1,0 +1,17 @@
++ /home/tung/kalman_2d_fpga/.venv/bin/python jtag_board_test/scripts/gen_rom.py
+ROM: 400 mẫu (tc02_cv, tc03_zigzag, tc04_occlusion, tc05_outlier, tc06_circle), chu kỳ [2..131] -> /tmp/tmp.8Q71yxQ9ca/jtag_board_test/quartus/kf_jtag
++ cd jtag_board_test/quartus/kf_jtag
++ cmp rom_meas.hex /home/tung/kalman_2d_fpga/jtag_board_test/quartus/kf_jtag/rom_meas.hex
++ cmp rom_exp.hex /home/tung/kalman_2d_fpga/jtag_board_test/quartus/kf_jtag/rom_exp.hex
++ iverilog -g2005 -s tb_kf_jtag_top -o /tmp/tmp.8Q71yxQ9ca/kf_jtag.vvp ../../../kalman_2d_fpga/rtl/core/fp32_add.v ../../../kalman_2d_fpga/rtl/core/fp32_div.v ../../../kalman_2d_fpga/rtl/core/fp32_mul.v ../../../kalman_2d_fpga/rtl/core/kalman_core.v ../../../kalman_2d_fpga/rtl/core/mat_add.v ../../../kalman_2d_fpga/rtl/core/mat_mul.v ../../../kalman_2d_fpga/rtl/core/positional_transform.v ../../rtl/hex7seg.v ../../rtl/kf_jtag_top.v ../../sim/altsource_probe_stub.v ../../sim/tb_kf_jtag_top.v
++ vvp -n /tmp/tmp.8Q71yxQ9ca/kf_jtag.vvp
+WARNING: ../../rtl/kf_jtag_top.v:101: $readmemh(rom_meas.hex): Not enough words in the file for the requested range [0:511].
+WARNING: ../../rtl/kf_jtag_top.v:102: $readmemh(rom_exp.hex): Not enough words in the file for the requested range [0:511].
+WARNING: ../../sim/tb_kf_jtag_top.v:39: $readmemh(rom_meas.hex): Not enough words in the file for the requested range [0:511].
+WARNING: ../../sim/tb_kf_jtag_top.v:40: $readmemh(rom_exp.hex): Not enough words in the file for the requested range [0:511].
+SELFTEST: n_done=400 n_match=400 n_latok=400 lat_min=2 lat_max=131 first_bad=ffff total_clk=52613 pass=1
+HEX: [400P 131]  LEDG=000010010
+HOST: 60 mau tc02, sai 0, lat cuoi = 131, cycles core = 131, magic=c5
+../../sim/tb_kf_jtag_top.v:73: $finish called at 1226270000 (1ps)
++ rm -rf -- /tmp/tmp.8Q71yxQ9ca
+exit=0

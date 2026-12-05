@@ -1,0 +1,11 @@
+make: Entering directory '/home/tung/kalman_2d_fpga/kalman_2d_fpga'
+bash ../verification/rtl-audit/lint.sh
+lint-core.log exit=1
+lint-uart.log exit=1
+lint-jtag.log exit=1
+yosys-core.log exit=0
+yosys-uart.log exit=0
+yosys-jtag.log exit=0
+make: *** [Makefile:31: lint] Error 1
+make: Leaving directory '/home/tung/kalman_2d_fpga/kalman_2d_fpga'
+exit=2

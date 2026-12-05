@@ -1,0 +1,29 @@
++ iverilog -g2005 -Wall -s tb_kalman_top -s uart_regression_monitor -o ../verification/rtl-audit/uart-monitor.vvp rtl/core/fp32_add.v rtl/core/fp32_div.v rtl/core/fp32_mul.v rtl/core/kalman_core.v rtl/core/mat_add.v rtl/core/mat_mul.v rtl/core/positional_transform.v rtl/comm/packet_builder.v rtl/comm/packet_parser.v rtl/comm/uart_rx.v rtl/comm/uart_tx.v rtl/top/kalman_top.v tb/tb_kalman_top.v ../verification/rtl-audit/uart-regression-monitor.v
++ timeout 90s stdbuf -oL vvp -n ../verification/rtl-audit/uart-monitor.vvp +MEAS=tb/vectors/tc07_uart_meas.hex +EXP=tb/vectors/tc07_uart_exp.hex +N=16
+MON rx time=84370000 byte=12
+MON rx time=171170000 byte=aa
+MON rx time=257990000 byte=00
+MON rx time=344790000 byte=aa
+MON rx time=431590000 byte=55
+MON rx time=518390000 byte=3f
+MON rx time=605210000 byte=85
+MON rx time=692010000 byte=d7
+MON rx time=778810000 byte=41
+MON rx time=865630000 byte=21
+MON rx time=952430000 byte=4a
+MON rx time=1039230000 byte=2e
+MON rx time=1126030000 byte=42
+MON rx time=1212850000 byte=2b
+mẫu  0  z=(41d7853f,422e4a21)  x̂=41d7853f vx=00000000 ŷ=422e4a21 vy=00000000  vòng 2.596 ms  LEDR[14]=0 chu kỳ=2
+MON time=4000000000 sample=1 rx=25 pkt=2 packet_err=0 core_done=2 tx=22 tb_rx=21
+mẫu  1  z=(41f30a36,42375b89)  x̂=41ea9507 vx=3faa2b7c ŷ=42349214 vy=3f604ae9  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu  2  z=(421ba727,420672de)  x̂=42117afe vx=4089fff0 ŷ=4215b9de vy=c066a5d0  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+Gói sai checksum bị bỏ qua: OK (LEDR[15] = 1)
+mẫu  3  z=(42590fb3,42323794)  x̂=424593e4 vx=40fd3180 ŷ=4222d494 vy=bf42d1dc  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu  4  z=(42816960,426bbc83)  x̂=42764ec6 vx=4115bb08 ŷ=424b9e7d vy=403cc272  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu  5  z=(4281552e,4251a5eb)  x̂=428757d4 vx=41067ab5 ŷ=425469d9 vy=402eb9b4  vòng 2.599 ms  LEDR[14]=0 chu kỳ=131
+mẫu  6  z=(7fc00000,7fc00000)  x̂=4298272b vx=41067ab5 ŷ=425f5574 vy=402eb9b4  vòng 2.597 ms  LEDR[14]=1 chu kỳ=56
+mẫu  7  z=(7fc00000,7fc00000)  x̂=42a8f682 vx=41067ab5 ŷ=426a410f vy=402eb9b4  vòng 2.597 ms  LEDR[14]=1 chu kỳ=56
+mẫu  8  z=(7fc00000,7fc00000)  x̂=42b9c5d9 vx=41067ab5 ŷ=42752caa vy=402eb9b4  vòng 2.597 ms  LEDR[14]=1 chu kỳ=56
++ printf 'exit=%s\n' 124
+exit=124

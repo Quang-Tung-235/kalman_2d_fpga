@@ -1,0 +1,9 @@
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/bench/cross_check.py --out research/experiments/EXP-0001/cross-check.json
+v1 dev-fixed: runs=10 max_abs_state_diff=2.2737367544323206e-13 gate_mismatches=0
+v1 dev: runs=1000 max_abs_state_diff=9.0949470177292824e-13 gate_mismatches=0
+v1 valid: runs=1000 max_abs_state_diff=7.9580786405131221e-13 gate_mismatches=0
+v2 dev-fixed: runs=10 max_abs_state_diff=2.2737367544323206e-13 gate_mismatches=0
+v2 dev: runs=1000 max_abs_state_diff=9.0949470177292824e-13 gate_mismatches=0
+v2 valid: runs=1000 max_abs_state_diff=6.8212102632969618e-13 gate_mismatches=0
+cross-check PASS
+exit=0

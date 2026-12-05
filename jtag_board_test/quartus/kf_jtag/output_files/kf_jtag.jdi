@@ -1,0 +1,509 @@
+<sld_project_info>
+  <project>
+    <hash md5_digest_80b="8de62e2102689d4602ea"/>
+  </project>
+  <file_info>
+    <file device="EP4CGX150DF31C7" path="kf_jtag.sof" usercode="0xFFFFFFFF"/>
+  </file_info>
+  <hub_info hub_ir_width="5" ir_width="4" node_addr_width="2" node_count="3"/>
+  <node_info>
+    <node hpath="altsource_probe:u_kfin" instance_id="0" mfg_id="110" node_id="9" sld_node_info="0x486E00" version="0">
+      <parameters>
+        <parameter name="lpm_type" type="string" value="altsource_probe"/>
+        <parameter name="lpm_hint" type="string" value="UNUSED"/>
+        <parameter name="sld_auto_instance_index" type="string" value="YES"/>
+        <parameter name="sld_instance_index" type="dec" value="0"/>
+        <parameter name="SLD_NODE_INFO" type="dec" value="4746752"/>
+        <parameter name="sld_ir_width" type="dec" value="4"/>
+        <parameter name="instance_id" type="string" value="KFIN"/>
+        <parameter name="probe_width" type="dec" value="64"/>
+        <parameter name="source_width" type="dec" value="68"/>
+        <parameter name="source_initial_value" type="string" value="0"/>
+        <parameter name="enable_metastability" type="string" value="NO"/>
+      </parameters>
+      <inputs>
+        <port name="probe[0]" source="done_cnt[0]"/>
+        <port name="probe[1]" source="done_cnt[1]"/>
+        <port name="probe[2]" source="done_cnt[2]"/>
+        <port name="probe[3]" source="done_cnt[3]"/>
+        <port name="probe[4]" source="done_cnt[4]"/>
+        <port name="probe[5]" source="done_cnt[5]"/>
+        <port name="probe[6]" source="done_cnt[6]"/>
+        <port name="probe[7]" source="done_cnt[7]"/>
+        <port name="probe[8]" source="done_cnt[8]"/>
+        <port name="probe[9]" source="done_cnt[9]"/>
+        <port name="probe[10]" source="done_cnt[10]"/>
+        <port name="probe[11]" source="done_cnt[11]"/>
+        <port name="probe[12]" source="done_cnt[12]"/>
+        <port name="probe[13]" source="done_cnt[13]"/>
+        <port name="probe[14]" source="done_cnt[14]"/>
+        <port name="probe[15]" source="done_cnt[15]"/>
+        <port name="probe[16]" source="lat[0]"/>
+        <port name="probe[17]" source="lat[1]"/>
+        <port name="probe[18]" source="lat[2]"/>
+        <port name="probe[19]" source="lat[3]"/>
+        <port name="probe[20]" source="lat[4]"/>
+        <port name="probe[21]" source="lat[5]"/>
+        <port name="probe[22]" source="lat[6]"/>
+        <port name="probe[23]" source="lat[7]"/>
+        <port name="probe[24]" source="lat[8]"/>
+        <port name="probe[25]" source="lat[9]"/>
+        <port name="probe[26]" source="lat[10]"/>
+        <port name="probe[27]" source="lat[11]"/>
+        <port name="probe[28]" source="lat[12]"/>
+        <port name="probe[29]" source="lat[13]"/>
+        <port name="probe[30]" source="lat[14]"/>
+        <port name="probe[31]" source="lat[15]"/>
+        <port name="probe[32]" source="kalman_core:u_kf|cycles[0]"/>
+        <port name="probe[33]" source="kalman_core:u_kf|cycles[1]"/>
+        <port name="probe[34]" source="kalman_core:u_kf|cycles[2]"/>
+        <port name="probe[35]" source="kalman_core:u_kf|cycles[3]"/>
+        <port name="probe[36]" source="kalman_core:u_kf|cycles[4]"/>
+        <port name="probe[37]" source="kalman_core:u_kf|cycles[5]"/>
+        <port name="probe[38]" source="kalman_core:u_kf|cycles[6]"/>
+        <port name="probe[39]" source="kalman_core:u_kf|cycles[7]"/>
+        <port name="probe[40]" source="kalman_core:u_kf|cycles[8]"/>
+        <port name="probe[41]" source="kalman_core:u_kf|cycles[9]"/>
+        <port name="probe[42]" source="kalman_core:u_kf|cycles[10]"/>
+        <port name="probe[43]" source="kalman_core:u_kf|cycles[11]"/>
+        <port name="probe[44]" source="kalman_core:u_kf|cycles[12]"/>
+        <port name="probe[45]" source="kalman_core:u_kf|cycles[13]"/>
+        <port name="probe[46]" source="kalman_core:u_kf|cycles[14]"/>
+        <port name="probe[47]" source="kalman_core:u_kf|cycles[15]"/>
+        <port name="probe[48]" source="kalman_core:u_kf|step[0]"/>
+        <port name="probe[49]" source="kalman_core:u_kf|step[1]"/>
+        <port name="probe[50]" source="kalman_core:u_kf|step[2]"/>
+        <port name="probe[51]" source="kalman_core:u_kf|busy"/>
+        <port name="probe[52]" source="st_running"/>
+        <port name="probe[53]" source="st_have"/>
+        <port name="probe[54]" source="comb"/>
+        <port name="jtag.bp.u_kfin_raw_tck" source="jtag.bp.u_kfin_raw_tck"/>
+        <port name="jtag.bp.u_kfin_tdi" source="jtag.bp.u_kfin_tdi"/>
+        <port name="jtag.bp.u_kfin_usr1" source="jtag.bp.u_kfin_usr1"/>
+        <port name="jtag.bp.u_kfin_jtag_state_cdr" source="jtag.bp.u_kfin_jtag_state_cdr"/>
+        <port name="jtag.bp.u_kfin_jtag_state_sdr" source="jtag.bp.u_kfin_jtag_state_sdr"/>
+        <port name="jtag.bp.u_kfin_jtag_state_e1dr" source="jtag.bp.u_kfin_jtag_state_e1dr"/>
+        <port name="jtag.bp.u_kfin_jtag_state_udr" source="jtag.bp.u_kfin_jtag_state_udr"/>
+        <port name="jtag.bp.u_kfin_jtag_state_cir" source="jtag.bp.u_kfin_jtag_state_cir"/>
+        <port name="jtag.bp.u_kfin_jtag_state_uir" source="jtag.bp.u_kfin_jtag_state_uir"/>
+        <port name="jtag.bp.u_kfin_jtag_state_tlr" source="jtag.bp.u_kfin_jtag_state_tlr"/>
+        <port name="jtag.bp.u_kfin_clrn" source="jtag.bp.u_kfin_clrn"/>
+        <port name="jtag.bp.u_kfin_ena" source="jtag.bp.u_kfin_ena"/>
+        <port name="jtag.bp.u_kfin_ir_in_0_" source="jtag.bp.u_kfin_ir_in_0_"/>
+        <port name="jtag.bp.u_kfin_ir_in_1_" source="jtag.bp.u_kfin_ir_in_1_"/>
+        <port name="jtag.bp.u_kfin_ir_in_2_" source="jtag.bp.u_kfin_ir_in_2_"/>
+        <port name="jtag.bp.u_kfin_ir_in_3_" source="jtag.bp.u_kfin_ir_in_3_"/>
+      </inputs>
+      <outputs>
+        <port name="source[0]"/>
+        <port name="source[1]"/>
+        <port name="source[2]"/>
+        <port name="source[3]"/>
+        <port name="source[4]"/>
+        <port name="source[5]"/>
+        <port name="source[6]"/>
+        <port name="source[7]"/>
+        <port name="source[8]"/>
+        <port name="source[9]"/>
+        <port name="source[10]"/>
+        <port name="source[11]"/>
+        <port name="source[12]"/>
+        <port name="source[13]"/>
+        <port name="source[14]"/>
+        <port name="source[15]"/>
+        <port name="source[16]"/>
+        <port name="source[17]"/>
+        <port name="source[18]"/>
+        <port name="source[19]"/>
+        <port name="source[20]"/>
+        <port name="source[21]"/>
+        <port name="source[22]"/>
+        <port name="source[23]"/>
+        <port name="source[24]"/>
+        <port name="source[25]"/>
+        <port name="source[26]"/>
+        <port name="source[27]"/>
+        <port name="source[28]"/>
+        <port name="source[29]"/>
+        <port name="source[30]"/>
+        <port name="source[31]"/>
+        <port name="source[32]"/>
+        <port name="source[33]"/>
+        <port name="source[34]"/>
+        <port name="source[35]"/>
+        <port name="source[36]"/>
+        <port name="source[37]"/>
+        <port name="source[38]"/>
+        <port name="source[39]"/>
+        <port name="source[40]"/>
+        <port name="source[41]"/>
+        <port name="source[42]"/>
+        <port name="source[43]"/>
+        <port name="source[44]"/>
+        <port name="source[45]"/>
+        <port name="source[46]"/>
+        <port name="source[47]"/>
+        <port name="source[48]"/>
+        <port name="source[49]"/>
+        <port name="source[50]"/>
+        <port name="source[51]"/>
+        <port name="source[52]"/>
+        <port name="source[53]"/>
+        <port name="source[54]"/>
+        <port name="source[55]"/>
+        <port name="source[56]"/>
+        <port name="source[57]"/>
+        <port name="source[58]"/>
+        <port name="source[59]"/>
+        <port name="source[60]"/>
+        <port name="source[61]"/>
+        <port name="source[62]"/>
+        <port name="source[63]"/>
+        <port name="source[64]"/>
+        <port name="jtag.bp.u_kfin_ir_out_0_"/>
+        <port name="jtag.bp.u_kfin_ir_out_1_"/>
+        <port name="jtag.bp.u_kfin_ir_out_2_"/>
+        <port name="jtag.bp.u_kfin_ir_out_3_"/>
+        <port name="jtag.bp.u_kfin_tdo"/>
+      </outputs>
+    </node>
+    <node hpath="altsource_probe:u_kfct" instance_id="1" mfg_id="110" node_id="9" sld_node_info="0x486E01" version="0">
+      <parameters>
+        <parameter name="lpm_type" type="string" value="altsource_probe"/>
+        <parameter name="lpm_hint" type="string" value="UNUSED"/>
+        <parameter name="sld_auto_instance_index" type="string" value="YES"/>
+        <parameter name="sld_instance_index" type="dec" value="1"/>
+        <parameter name="SLD_NODE_INFO" type="dec" value="4746753"/>
+        <parameter name="sld_ir_width" type="dec" value="4"/>
+        <parameter name="instance_id" type="string" value="KFCT"/>
+        <parameter name="probe_width" type="dec" value="128"/>
+        <parameter name="source_width" type="dec" value="4"/>
+        <parameter name="source_initial_value" type="string" value="0"/>
+        <parameter name="enable_metastability" type="string" value="NO"/>
+      </parameters>
+      <inputs>
+        <port name="probe[0]" source="n_done[0]"/>
+        <port name="probe[1]" source="n_done[1]"/>
+        <port name="probe[2]" source="n_done[2]"/>
+        <port name="probe[3]" source="n_done[3]"/>
+        <port name="probe[4]" source="n_done[4]"/>
+        <port name="probe[5]" source="n_done[5]"/>
+        <port name="probe[6]" source="n_done[6]"/>
+        <port name="probe[7]" source="n_done[7]"/>
+        <port name="probe[8]" source="n_done[8]"/>
+        <port name="probe[9]" source="n_done[9]"/>
+        <port name="probe[10]" source="n_done[10]"/>
+        <port name="probe[11]" source="n_done[11]"/>
+        <port name="probe[12]" source="n_done[12]"/>
+        <port name="probe[13]" source="n_done[13]"/>
+        <port name="probe[14]" source="n_done[14]"/>
+        <port name="probe[15]" source="n_done[15]"/>
+        <port name="probe[16]" source="n_match[0]"/>
+        <port name="probe[17]" source="n_match[1]"/>
+        <port name="probe[18]" source="n_match[2]"/>
+        <port name="probe[19]" source="n_match[3]"/>
+        <port name="probe[20]" source="n_match[4]"/>
+        <port name="probe[21]" source="n_match[5]"/>
+        <port name="probe[22]" source="n_match[6]"/>
+        <port name="probe[23]" source="n_match[7]"/>
+        <port name="probe[24]" source="n_match[8]"/>
+        <port name="probe[25]" source="n_match[9]"/>
+        <port name="probe[26]" source="n_match[10]"/>
+        <port name="probe[27]" source="n_match[11]"/>
+        <port name="probe[28]" source="n_match[12]"/>
+        <port name="probe[29]" source="n_match[13]"/>
+        <port name="probe[30]" source="n_match[14]"/>
+        <port name="probe[31]" source="n_match[15]"/>
+        <port name="probe[32]" source="n_latok[0]"/>
+        <port name="probe[33]" source="n_latok[1]"/>
+        <port name="probe[34]" source="n_latok[2]"/>
+        <port name="probe[35]" source="n_latok[3]"/>
+        <port name="probe[36]" source="n_latok[4]"/>
+        <port name="probe[37]" source="n_latok[5]"/>
+        <port name="probe[38]" source="n_latok[6]"/>
+        <port name="probe[39]" source="n_latok[7]"/>
+        <port name="probe[40]" source="n_latok[8]"/>
+        <port name="probe[41]" source="n_latok[9]"/>
+        <port name="probe[42]" source="n_latok[10]"/>
+        <port name="probe[43]" source="n_latok[11]"/>
+        <port name="probe[44]" source="n_latok[12]"/>
+        <port name="probe[45]" source="n_latok[13]"/>
+        <port name="probe[46]" source="n_latok[14]"/>
+        <port name="probe[47]" source="n_latok[15]"/>
+        <port name="probe[48]" source="lat_min[0]"/>
+        <port name="probe[49]" source="lat_min[1]"/>
+        <port name="probe[50]" source="lat_min[2]"/>
+        <port name="probe[51]" source="lat_min[3]"/>
+        <port name="probe[52]" source="lat_min[4]"/>
+        <port name="probe[53]" source="lat_min[5]"/>
+        <port name="probe[54]" source="lat_min[6]"/>
+        <port name="probe[55]" source="lat_min[7]"/>
+        <port name="probe[56]" source="lat_min[8]"/>
+        <port name="probe[57]" source="lat_min[9]"/>
+        <port name="probe[58]" source="lat_min[10]"/>
+        <port name="probe[59]" source="lat_min[11]"/>
+        <port name="probe[60]" source="lat_min[12]"/>
+        <port name="probe[61]" source="lat_min[13]"/>
+        <port name="probe[62]" source="lat_min[14]"/>
+        <port name="probe[63]" source="lat_min[15]"/>
+        <port name="probe[64]" source="lat_max[0]"/>
+        <port name="probe[65]" source="lat_max[1]"/>
+        <port name="probe[66]" source="lat_max[2]"/>
+        <port name="probe[67]" source="lat_max[3]"/>
+        <port name="probe[68]" source="lat_max[4]"/>
+        <port name="probe[69]" source="lat_max[5]"/>
+        <port name="probe[70]" source="lat_max[6]"/>
+        <port name="probe[71]" source="lat_max[7]"/>
+        <port name="probe[72]" source="lat_max[8]"/>
+        <port name="probe[73]" source="lat_max[9]"/>
+        <port name="probe[74]" source="lat_max[10]"/>
+        <port name="probe[75]" source="lat_max[11]"/>
+        <port name="probe[76]" source="lat_max[12]"/>
+        <port name="probe[77]" source="lat_max[13]"/>
+        <port name="probe[78]" source="lat_max[14]"/>
+        <port name="probe[79]" source="lat_max[15]"/>
+        <port name="probe[80]" source="first_bad[0]"/>
+        <port name="probe[81]" source="first_bad[1]"/>
+        <port name="probe[82]" source="first_bad[2]"/>
+        <port name="probe[83]" source="first_bad[3]"/>
+        <port name="probe[84]" source="first_bad[4]"/>
+        <port name="probe[85]" source="first_bad[5]"/>
+        <port name="probe[86]" source="first_bad[6]"/>
+        <port name="probe[87]" source="first_bad[7]"/>
+        <port name="probe[88]" source="first_bad[8]"/>
+        <port name="probe[89]" source="first_bad[9]"/>
+        <port name="probe[90]" source="first_bad[10]"/>
+        <port name="probe[91]" source="first_bad[11]"/>
+        <port name="probe[92]" source="first_bad[12]"/>
+        <port name="probe[93]" source="first_bad[13]"/>
+        <port name="probe[94]" source="first_bad[14]"/>
+        <port name="probe[95]" source="first_bad[15]"/>
+        <port name="probe[96]" source="total_clk[0]"/>
+        <port name="probe[97]" source="total_clk[1]"/>
+        <port name="probe[98]" source="total_clk[2]"/>
+        <port name="probe[99]" source="total_clk[3]"/>
+        <port name="probe[100]" source="total_clk[4]"/>
+        <port name="probe[101]" source="total_clk[5]"/>
+        <port name="probe[102]" source="total_clk[6]"/>
+        <port name="probe[103]" source="total_clk[7]"/>
+        <port name="probe[104]" source="total_clk[8]"/>
+        <port name="probe[105]" source="total_clk[9]"/>
+        <port name="probe[106]" source="total_clk[10]"/>
+        <port name="probe[107]" source="total_clk[11]"/>
+        <port name="probe[108]" source="total_clk[12]"/>
+        <port name="probe[109]" source="total_clk[13]"/>
+        <port name="probe[110]" source="total_clk[14]"/>
+        <port name="probe[111]" source="total_clk[15]"/>
+        <port name="probe[112]" source="total_clk[16]"/>
+        <port name="probe[113]" source="total_clk[17]"/>
+        <port name="probe[114]" source="total_clk[18]"/>
+        <port name="probe[115]" source="total_clk[19]"/>
+        <port name="probe[116]" source="total_clk[20]"/>
+        <port name="probe[117]" source="total_clk[21]"/>
+        <port name="probe[118]" source="total_clk[22]"/>
+        <port name="probe[119]" source="total_clk[23]"/>
+        <port name="probe[120]" source="total_clk[24]"/>
+        <port name="probe[121]" source="total_clk[25]"/>
+        <port name="probe[122]" source="total_clk[26]"/>
+        <port name="probe[123]" source="total_clk[27]"/>
+        <port name="probe[124]" source="total_clk[28]"/>
+        <port name="probe[125]" source="total_clk[29]"/>
+        <port name="probe[126]" source="total_clk[30]"/>
+        <port name="probe[127]" source="total_clk[31]"/>
+        <port name="jtag.bp.u_kfct_raw_tck" source="jtag.bp.u_kfct_raw_tck"/>
+        <port name="jtag.bp.u_kfct_tdi" source="jtag.bp.u_kfct_tdi"/>
+        <port name="jtag.bp.u_kfct_usr1" source="jtag.bp.u_kfct_usr1"/>
+        <port name="jtag.bp.u_kfct_jtag_state_cdr" source="jtag.bp.u_kfct_jtag_state_cdr"/>
+        <port name="jtag.bp.u_kfct_jtag_state_sdr" source="jtag.bp.u_kfct_jtag_state_sdr"/>
+        <port name="jtag.bp.u_kfct_jtag_state_e1dr" source="jtag.bp.u_kfct_jtag_state_e1dr"/>
+        <port name="jtag.bp.u_kfct_jtag_state_udr" source="jtag.bp.u_kfct_jtag_state_udr"/>
+        <port name="jtag.bp.u_kfct_jtag_state_cir" source="jtag.bp.u_kfct_jtag_state_cir"/>
+        <port name="jtag.bp.u_kfct_jtag_state_uir" source="jtag.bp.u_kfct_jtag_state_uir"/>
+        <port name="jtag.bp.u_kfct_jtag_state_tlr" source="jtag.bp.u_kfct_jtag_state_tlr"/>
+        <port name="jtag.bp.u_kfct_clrn" source="jtag.bp.u_kfct_clrn"/>
+        <port name="jtag.bp.u_kfct_ena" source="jtag.bp.u_kfct_ena"/>
+        <port name="jtag.bp.u_kfct_ir_in_0_" source="jtag.bp.u_kfct_ir_in_0_"/>
+        <port name="jtag.bp.u_kfct_ir_in_1_" source="jtag.bp.u_kfct_ir_in_1_"/>
+        <port name="jtag.bp.u_kfct_ir_in_2_" source="jtag.bp.u_kfct_ir_in_2_"/>
+        <port name="jtag.bp.u_kfct_ir_in_3_" source="jtag.bp.u_kfct_ir_in_3_"/>
+      </inputs>
+      <outputs>
+        <port name="source[0]"/>
+        <port name="source[1]"/>
+        <port name="jtag.bp.u_kfct_ir_out_0_"/>
+        <port name="jtag.bp.u_kfct_ir_out_1_"/>
+        <port name="jtag.bp.u_kfct_ir_out_2_"/>
+        <port name="jtag.bp.u_kfct_ir_out_3_"/>
+        <port name="jtag.bp.u_kfct_tdo"/>
+      </outputs>
+    </node>
+    <node hpath="altsource_probe:u_kfou" instance_id="2" mfg_id="110" node_id="9" sld_node_info="0x486E02" version="0">
+      <parameters>
+        <parameter name="lpm_type" type="string" value="altsource_probe"/>
+        <parameter name="lpm_hint" type="string" value="UNUSED"/>
+        <parameter name="sld_auto_instance_index" type="string" value="YES"/>
+        <parameter name="sld_instance_index" type="dec" value="2"/>
+        <parameter name="SLD_NODE_INFO" type="dec" value="4746754"/>
+        <parameter name="sld_ir_width" type="dec" value="4"/>
+        <parameter name="instance_id" type="string" value="KFOU"/>
+        <parameter name="probe_width" type="dec" value="128"/>
+        <parameter name="source_width" type="dec" value="4"/>
+        <parameter name="source_initial_value" type="string" value="0"/>
+        <parameter name="enable_metastability" type="string" value="NO"/>
+      </parameters>
+      <inputs>
+        <port name="probe[0]" source="kalman_core:u_kf|x_est[0]"/>
+        <port name="probe[1]" source="kalman_core:u_kf|x_est[1]"/>
+        <port name="probe[2]" source="kalman_core:u_kf|x_est[2]"/>
+        <port name="probe[3]" source="kalman_core:u_kf|x_est[3]"/>
+        <port name="probe[4]" source="kalman_core:u_kf|x_est[4]"/>
+        <port name="probe[5]" source="kalman_core:u_kf|x_est[5]"/>
+        <port name="probe[6]" source="kalman_core:u_kf|x_est[6]"/>
+        <port name="probe[7]" source="kalman_core:u_kf|x_est[7]"/>
+        <port name="probe[8]" source="kalman_core:u_kf|x_est[8]"/>
+        <port name="probe[9]" source="kalman_core:u_kf|x_est[9]"/>
+        <port name="probe[10]" source="kalman_core:u_kf|x_est[10]"/>
+        <port name="probe[11]" source="kalman_core:u_kf|x_est[11]"/>
+        <port name="probe[12]" source="kalman_core:u_kf|x_est[12]"/>
+        <port name="probe[13]" source="kalman_core:u_kf|x_est[13]"/>
+        <port name="probe[14]" source="kalman_core:u_kf|x_est[14]"/>
+        <port name="probe[15]" source="kalman_core:u_kf|x_est[15]"/>
+        <port name="probe[16]" source="kalman_core:u_kf|x_est[16]"/>
+        <port name="probe[17]" source="kalman_core:u_kf|x_est[17]"/>
+        <port name="probe[18]" source="kalman_core:u_kf|x_est[18]"/>
+        <port name="probe[19]" source="kalman_core:u_kf|x_est[19]"/>
+        <port name="probe[20]" source="kalman_core:u_kf|x_est[20]"/>
+        <port name="probe[21]" source="kalman_core:u_kf|x_est[21]"/>
+        <port name="probe[22]" source="kalman_core:u_kf|x_est[22]"/>
+        <port name="probe[23]" source="kalman_core:u_kf|x_est[23]"/>
+        <port name="probe[24]" source="kalman_core:u_kf|x_est[24]"/>
+        <port name="probe[25]" source="kalman_core:u_kf|x_est[25]"/>
+        <port name="probe[26]" source="kalman_core:u_kf|x_est[26]"/>
+        <port name="probe[27]" source="kalman_core:u_kf|x_est[27]"/>
+        <port name="probe[28]" source="kalman_core:u_kf|x_est[28]"/>
+        <port name="probe[29]" source="kalman_core:u_kf|x_est[29]"/>
+        <port name="probe[30]" source="kalman_core:u_kf|x_est[30]"/>
+        <port name="probe[31]" source="kalman_core:u_kf|x_est[31]"/>
+        <port name="probe[32]" source="kalman_core:u_kf|vx_est[0]"/>
+        <port name="probe[33]" source="kalman_core:u_kf|vx_est[1]"/>
+        <port name="probe[34]" source="kalman_core:u_kf|vx_est[2]"/>
+        <port name="probe[35]" source="kalman_core:u_kf|vx_est[3]"/>
+        <port name="probe[36]" source="kalman_core:u_kf|vx_est[4]"/>
+        <port name="probe[37]" source="kalman_core:u_kf|vx_est[5]"/>
+        <port name="probe[38]" source="kalman_core:u_kf|vx_est[6]"/>
+        <port name="probe[39]" source="kalman_core:u_kf|vx_est[7]"/>
+        <port name="probe[40]" source="kalman_core:u_kf|vx_est[8]"/>
+        <port name="probe[41]" source="kalman_core:u_kf|vx_est[9]"/>
+        <port name="probe[42]" source="kalman_core:u_kf|vx_est[10]"/>
+        <port name="probe[43]" source="kalman_core:u_kf|vx_est[11]"/>
+        <port name="probe[44]" source="kalman_core:u_kf|vx_est[12]"/>
+        <port name="probe[45]" source="kalman_core:u_kf|vx_est[13]"/>
+        <port name="probe[46]" source="kalman_core:u_kf|vx_est[14]"/>
+        <port name="probe[47]" source="kalman_core:u_kf|vx_est[15]"/>
+        <port name="probe[48]" source="kalman_core:u_kf|vx_est[16]"/>
+        <port name="probe[49]" source="kalman_core:u_kf|vx_est[17]"/>
+        <port name="probe[50]" source="kalman_core:u_kf|vx_est[18]"/>
+        <port name="probe[51]" source="kalman_core:u_kf|vx_est[19]"/>
+        <port name="probe[52]" source="kalman_core:u_kf|vx_est[20]"/>
+        <port name="probe[53]" source="kalman_core:u_kf|vx_est[21]"/>
+        <port name="probe[54]" source="kalman_core:u_kf|vx_est[22]"/>
+        <port name="probe[55]" source="kalman_core:u_kf|vx_est[23]"/>
+        <port name="probe[56]" source="kalman_core:u_kf|vx_est[24]"/>
+        <port name="probe[57]" source="kalman_core:u_kf|vx_est[25]"/>
+        <port name="probe[58]" source="kalman_core:u_kf|vx_est[26]"/>
+        <port name="probe[59]" source="kalman_core:u_kf|vx_est[27]"/>
+        <port name="probe[60]" source="kalman_core:u_kf|vx_est[28]"/>
+        <port name="probe[61]" source="kalman_core:u_kf|vx_est[29]"/>
+        <port name="probe[62]" source="kalman_core:u_kf|vx_est[30]"/>
+        <port name="probe[63]" source="kalman_core:u_kf|vx_est[31]"/>
+        <port name="probe[64]" source="kalman_core:u_kf|y_est[0]"/>
+        <port name="probe[65]" source="kalman_core:u_kf|y_est[1]"/>
+        <port name="probe[66]" source="kalman_core:u_kf|y_est[2]"/>
+        <port name="probe[67]" source="kalman_core:u_kf|y_est[3]"/>
+        <port name="probe[68]" source="kalman_core:u_kf|y_est[4]"/>
+        <port name="probe[69]" source="kalman_core:u_kf|y_est[5]"/>
+        <port name="probe[70]" source="kalman_core:u_kf|y_est[6]"/>
+        <port name="probe[71]" source="kalman_core:u_kf|y_est[7]"/>
+        <port name="probe[72]" source="kalman_core:u_kf|y_est[8]"/>
+        <port name="probe[73]" source="kalman_core:u_kf|y_est[9]"/>
+        <port name="probe[74]" source="kalman_core:u_kf|y_est[10]"/>
+        <port name="probe[75]" source="kalman_core:u_kf|y_est[11]"/>
+        <port name="probe[76]" source="kalman_core:u_kf|y_est[12]"/>
+        <port name="probe[77]" source="kalman_core:u_kf|y_est[13]"/>
+        <port name="probe[78]" source="kalman_core:u_kf|y_est[14]"/>
+        <port name="probe[79]" source="kalman_core:u_kf|y_est[15]"/>
+        <port name="probe[80]" source="kalman_core:u_kf|y_est[16]"/>
+        <port name="probe[81]" source="kalman_core:u_kf|y_est[17]"/>
+        <port name="probe[82]" source="kalman_core:u_kf|y_est[18]"/>
+        <port name="probe[83]" source="kalman_core:u_kf|y_est[19]"/>
+        <port name="probe[84]" source="kalman_core:u_kf|y_est[20]"/>
+        <port name="probe[85]" source="kalman_core:u_kf|y_est[21]"/>
+        <port name="probe[86]" source="kalman_core:u_kf|y_est[22]"/>
+        <port name="probe[87]" source="kalman_core:u_kf|y_est[23]"/>
+        <port name="probe[88]" source="kalman_core:u_kf|y_est[24]"/>
+        <port name="probe[89]" source="kalman_core:u_kf|y_est[25]"/>
+        <port name="probe[90]" source="kalman_core:u_kf|y_est[26]"/>
+        <port name="probe[91]" source="kalman_core:u_kf|y_est[27]"/>
+        <port name="probe[92]" source="kalman_core:u_kf|y_est[28]"/>
+        <port name="probe[93]" source="kalman_core:u_kf|y_est[29]"/>
+        <port name="probe[94]" source="kalman_core:u_kf|y_est[30]"/>
+        <port name="probe[95]" source="kalman_core:u_kf|y_est[31]"/>
+        <port name="probe[96]" source="kalman_core:u_kf|vy_est[0]"/>
+        <port name="probe[97]" source="kalman_core:u_kf|vy_est[1]"/>
+        <port name="probe[98]" source="kalman_core:u_kf|vy_est[2]"/>
+        <port name="probe[99]" source="kalman_core:u_kf|vy_est[3]"/>
+        <port name="probe[100]" source="kalman_core:u_kf|vy_est[4]"/>
+        <port name="probe[101]" source="kalman_core:u_kf|vy_est[5]"/>
+        <port name="probe[102]" source="kalman_core:u_kf|vy_est[6]"/>
+        <port name="probe[103]" source="kalman_core:u_kf|vy_est[7]"/>
+        <port name="probe[104]" source="kalman_core:u_kf|vy_est[8]"/>
+        <port name="probe[105]" source="kalman_core:u_kf|vy_est[9]"/>
+        <port name="probe[106]" source="kalman_core:u_kf|vy_est[10]"/>
+        <port name="probe[107]" source="kalman_core:u_kf|vy_est[11]"/>
+        <port name="probe[108]" source="kalman_core:u_kf|vy_est[12]"/>
+        <port name="probe[109]" source="kalman_core:u_kf|vy_est[13]"/>
+        <port name="probe[110]" source="kalman_core:u_kf|vy_est[14]"/>
+        <port name="probe[111]" source="kalman_core:u_kf|vy_est[15]"/>
+        <port name="probe[112]" source="kalman_core:u_kf|vy_est[16]"/>
+        <port name="probe[113]" source="kalman_core:u_kf|vy_est[17]"/>
+        <port name="probe[114]" source="kalman_core:u_kf|vy_est[18]"/>
+        <port name="probe[115]" source="kalman_core:u_kf|vy_est[19]"/>
+        <port name="probe[116]" source="kalman_core:u_kf|vy_est[20]"/>
+        <port name="probe[117]" source="kalman_core:u_kf|vy_est[21]"/>
+        <port name="probe[118]" source="kalman_core:u_kf|vy_est[22]"/>
+        <port name="probe[119]" source="kalman_core:u_kf|vy_est[23]"/>
+        <port name="probe[120]" source="kalman_core:u_kf|vy_est[24]"/>
+        <port name="probe[121]" source="kalman_core:u_kf|vy_est[25]"/>
+        <port name="probe[122]" source="kalman_core:u_kf|vy_est[26]"/>
+        <port name="probe[123]" source="kalman_core:u_kf|vy_est[27]"/>
+        <port name="probe[124]" source="kalman_core:u_kf|vy_est[28]"/>
+        <port name="probe[125]" source="kalman_core:u_kf|vy_est[29]"/>
+        <port name="probe[126]" source="kalman_core:u_kf|vy_est[30]"/>
+        <port name="probe[127]" source="kalman_core:u_kf|vy_est[31]"/>
+        <port name="jtag.bp.u_kfou_raw_tck" source="jtag.bp.u_kfou_raw_tck"/>
+        <port name="jtag.bp.u_kfou_tdi" source="jtag.bp.u_kfou_tdi"/>
+        <port name="jtag.bp.u_kfou_usr1" source="jtag.bp.u_kfou_usr1"/>
+        <port name="jtag.bp.u_kfou_jtag_state_cdr" source="jtag.bp.u_kfou_jtag_state_cdr"/>
+        <port name="jtag.bp.u_kfou_jtag_state_sdr" source="jtag.bp.u_kfou_jtag_state_sdr"/>
+        <port name="jtag.bp.u_kfou_jtag_state_e1dr" source="jtag.bp.u_kfou_jtag_state_e1dr"/>
+        <port name="jtag.bp.u_kfou_jtag_state_udr" source="jtag.bp.u_kfou_jtag_state_udr"/>
+        <port name="jtag.bp.u_kfou_jtag_state_cir" source="jtag.bp.u_kfou_jtag_state_cir"/>
+        <port name="jtag.bp.u_kfou_jtag_state_uir" source="jtag.bp.u_kfou_jtag_state_uir"/>
+        <port name="jtag.bp.u_kfou_jtag_state_tlr" source="jtag.bp.u_kfou_jtag_state_tlr"/>
+        <port name="jtag.bp.u_kfou_clrn" source="jtag.bp.u_kfou_clrn"/>
+        <port name="jtag.bp.u_kfou_ena" source="jtag.bp.u_kfou_ena"/>
+        <port name="jtag.bp.u_kfou_ir_in_0_" source="jtag.bp.u_kfou_ir_in_0_"/>
+        <port name="jtag.bp.u_kfou_ir_in_1_" source="jtag.bp.u_kfou_ir_in_1_"/>
+        <port name="jtag.bp.u_kfou_ir_in_2_" source="jtag.bp.u_kfou_ir_in_2_"/>
+        <port name="jtag.bp.u_kfou_ir_in_3_" source="jtag.bp.u_kfou_ir_in_3_"/>
+      </inputs>
+      <outputs>
+        <port name="jtag.bp.u_kfou_ir_out_0_"/>
+        <port name="jtag.bp.u_kfou_ir_out_1_"/>
+        <port name="jtag.bp.u_kfou_ir_out_2_"/>
+        <port name="jtag.bp.u_kfou_ir_out_3_"/>
+        <port name="jtag.bp.u_kfou_tdo"/>
+      </outputs>
+    </node>
+  </node_info>
+</sld_project_info>

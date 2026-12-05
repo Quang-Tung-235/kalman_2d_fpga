@@ -1,0 +1,5 @@
+$ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python research/candidates/summarize.py
+EXP-0004 PASS paired DEV/VALID hashes, V2 M1/M2, and selection checks (1 variants)
+EXP-0005 PASS paired DEV/VALID hashes, V2 M1/M2, and selection checks (2 variants)
+EXP-0006 PASS paired DEV/VALID hashes, V2 M1/M2, and selection checks (9 variants)
+exit=0

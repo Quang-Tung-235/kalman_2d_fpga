@@ -1,0 +1,12 @@
+archive/
+**/db/
+**/incremental_db/
+**/work/
+**/__pycache__/
+*.vvp
+*.wlf
+.venv/
+
+# local-only: agent tmux logs, venv symlinks in worktrees
+.orchestration/logs/
+/.venv

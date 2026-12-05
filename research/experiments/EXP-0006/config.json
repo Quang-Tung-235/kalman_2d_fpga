@@ -1,0 +1,108 @@
+{
+  "candidate": "h2",
+  "chosen_on": "dev",
+  "selected": "h2_a4_t6",
+  "variants": {
+    "h2_a2_t6": {
+      "settings": {
+        "q": 0.65625,
+        "PV0": 54.6875,
+        "GATE": 70.3125,
+        "MAX_REJ": 2
+      },
+      "two_point": false,
+      "alpha": 2,
+      "tau": 6
+    },
+    "h2_a2_t9.2": {
+      "settings": {
+        "q": 0.65625,
+        "PV0": 54.6875,
+        "GATE": 70.3125,
+        "MAX_REJ": 2
+      },
+      "two_point": false,
+      "alpha": 2,
+      "tau": 9.2
+    },
+    "h2_a2_t13.8": {
+      "settings": {
+        "q": 0.65625,
+        "PV0": 54.6875,
+        "GATE": 70.3125,
+        "MAX_REJ": 2
+      },
+      "two_point": false,
+      "alpha": 2,
+      "tau": 13.8
+    },
+    "h2_a4_t6": {
+      "settings": {
+        "q": 0.65625,
+        "PV0": 54.6875,
+        "GATE": 70.3125,
+        "MAX_REJ": 2
+      },
+      "two_point": false,
+      "alpha": 4,
+      "tau": 6
+    },
+    "h2_a4_t9.2": {
+      "settings": {
+        "q": 0.65625,
+        "PV0": 54.6875,
+        "GATE": 70.3125,
+        "MAX_REJ": 2
+      },
+      "two_point": false,
+      "alpha": 4,
+      "tau": 9.2
+    },
+    "h2_a4_t13.8": {
+      "settings": {
+        "q": 0.65625,
+        "PV0": 54.6875,
+        "GATE": 70.3125,
+        "MAX_REJ": 2
+      },
+      "two_point": false,
+      "alpha": 4,
+      "tau": 13.8
+    },
+    "h2_a8_t6": {
+      "settings": {
+        "q": 0.65625,
+        "PV0": 54.6875,
+        "GATE": 70.3125,
+        "MAX_REJ": 2
+      },
+      "two_point": false,
+      "alpha": 8,
+      "tau": 6
+    },
+    "h2_a8_t9.2": {
+      "settings": {
+        "q": 0.65625,
+        "PV0": 54.6875,
+        "GATE": 70.3125,
+        "MAX_REJ": 2
+      },
+      "two_point": false,
+      "alpha": 8,
+      "tau": 9.2
+    },
+    "h2_a8_t13.8": {
+      "settings": {
+        "q": 0.65625,
+        "PV0": 54.6875,
+        "GATE": 70.3125,
+        "MAX_REJ": 2
+      },
+      "two_point": false,
+      "alpha": 8,
+      "tau": 13.8
+    }
+  },
+  "v2_param_sha256": "499afb610c55d8f98a5d700976983967543fb5fbc7b534ca2feab3a6ae987519",
+  "h2_base": "h0"
+}

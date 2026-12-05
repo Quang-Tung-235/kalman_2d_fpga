@@ -1,0 +1,13 @@
+NumPy 2.5.5 reference defaults {'DT': 1.0, 'R': 50.0, 'Q_PP': 0.1875, 'Q_PV': 0.375, 'Q_VV': 0.75, 'PV0': 62.5, 'GATE': 75.0, 'MAX_REJ': 2}
+tc11 source SHA-256 0e53bbbf644a1f190f9a5964abebc1ae17e9d37ea3d579c7ab9f2f456ffdd42e
+tc11_long samples=1000 missing=78 first_valid=0 measurements_sha256_le_f32=b22574128c25b577345c9d6420d8ef39fada1a56002fc2a35048f6d41b3a2104 max_abs_measurement=1585.1416
+  x max_abs_P01_minus_P10=1.90734863e-06 at_sample=3 nonzero_asymmetry=323 min_eigenvalue=1.4120933 at_sample=894 nonpositive_eigenvalues=0
+  x S_count=921 min_S=81.9158096 max_S=171.420593 nonpositive_S=0
+  y max_abs_P01_minus_P10=1.90734863e-06 at_sample=3 nonzero_asymmetry=323 min_eigenvalue=1.4120933 at_sample=894 nonpositive_eigenvalues=0
+  y S_count=921 min_S=81.9158096 max_S=171.420593 nonpositive_S=0
+random walk seed=20261204 PCG64 unit Gaussian steps, independent Gaussian noise sigma=sqrt(R), 2000 uniformly selected dropout indices without replacement
+random_walk samples=20000 missing=2000 first_valid=0 measurements_sha256_le_f32=69021f8d4140be0d7659b0afafd78238adad33c1ae170b81ad599a38ab56e876 max_abs_measurement=211.293701
+  x max_abs_P01_minus_P10=7.62939453e-06 at_sample=2 nonzero_asymmetry=6626 min_eigenvalue=1.41209323 at_sample=299 nonpositive_eigenvalues=0
+  x S_count=17999 min_S=81.9158096 max_S=351.875 nonpositive_S=0
+  y max_abs_P01_minus_P10=7.62939453e-06 at_sample=2 nonzero_asymmetry=6626 min_eigenvalue=1.41209323 at_sample=299 nonpositive_eigenvalues=0
+  y S_count=17999 min_S=81.9158096 max_S=351.875 nonpositive_S=0

@@ -1,0 +1,50 @@
+cwd=/home/tung/kalman_2d_fpga/kalman_2d_fpga
+$ verilator --lint-only -Wall --top-module kalman_top rtl/core/fp32_add.v rtl/core/fp32_div.v rtl/core/fp32_mul.v rtl/core/kalman_core.v rtl/core/mat_add.v rtl/core/mat_mul.v rtl/core/positional_transform.v rtl/comm/packet_builder.v rtl/comm/packet_parser.v rtl/comm/uart_rx.v rtl/comm/uart_tx.v rtl/top/kalman_top.v
+%Warning-WIDTHEXPAND: rtl/core/mat_mul.v:47:32: Operator ADD expects 32 or 6 bits on the RHS, but RHS's VARREF 'c' generates 2 bits.
+                                              : ... note: In instance 'kalman_top.u_kf.u_mm2'
+   47 |             el = M[32 * (4 * r + c) +: 32];
+      |                                ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.020
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: rtl/comm/uart_tx.v:35:22: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'ccnt' generates 9 bits.
+                                              : ... note: In instance 'kalman_top.u_tx'
+   35 |             if (ccnt == BIT_CLKS - 1) begin
+      |                      ^~
+%Warning-WIDTHEXPAND: rtl/comm/uart_rx.v:36:23: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'dcnt' generates 5 bits.
+                                              : ... note: In instance 'kalman_top.u_rx'
+   36 |         else if (dcnt == DIV - 1) begin dcnt <= 0; tick <= 1'b1; end
+      |                       ^~
+%Warning-UNUSEDSIGNAL: rtl/top/kalman_top.v:51:45: Signal is not used: 'kf_trk'
+                                                 : ... note: In instance 'kalman_top'
+   51 |     wire        kf_done, kf_busy, kf_gated, kf_trk;
+      |                                             ^~~~~~
+%Warning-UNUSEDSIGNAL: rtl/top/kalman_top.v:53:17: Signal is not used: 'kf_step'
+                                                 : ... note: In instance 'kalman_top'
+   53 |     wire [2:0]  kf_step;
+      |                 ^~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/top/kalman_top.v:54:17: Bits of signal are not used: 'kf_cycles'[15:12]
+                                                 : ... note: In instance 'kalman_top'
+   54 |     wire [15:0] kf_cycles;
+      |                 ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/top/kalman_top.v:67:35: Signal is not used: 'pb_busy'
+                                                 : ... note: In instance 'kalman_top'
+   67 |     wire       tx_start, tx_busy, pb_busy;
+      |                                   ^~~~~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:148:31: Signal is not used: 'Hx_f'
+                                                    : ... note: In instance 'kalman_top.u_kf'
+  148 |     wire [511:0] PHt_f, KH_f, Hx_f;
+      |                               ^~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:170:18: Bits of signal are not used: 'mm1_ot'[3:2]
+                                                    : ... note: In instance 'kalman_top.u_kf'
+  170 |     wire [6:0]   mm1_ot, mm2_ot;
+      |                  ^~~~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:171:25: Signal is not used: 'a2_ov'
+                                                    : ... note: In instance 'kalman_top.u_kf'
+  171 |     wire         a1_ov, a2_ov, a3_ov;
+      |                         ^~~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:173:18: Bits of signal are not used: 'a2_y'[127:64]
+                                                    : ... note: In instance 'kalman_top.u_kf'
+  173 |     wire [127:0] a2_y, a3_y;
+      |                  ^~~~
+%Error: Exiting due to 11 warning(s)
+exit=1

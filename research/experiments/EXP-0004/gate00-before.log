@@ -1,0 +1,2 @@
+$ python3 verification/archive-integrity/archive_check.py verify
+GATE-00 archive integrity: PASS (780 entries; missing=0 added=0 changed=0)

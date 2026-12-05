@@ -1,0 +1,23 @@
+$ .venv/bin/python research/candidates/study.py validate
+h0 0.9987855526468049 [0.9982938931478262, 0.9993043224142406] regressions {}
+h1_v2 1.05035903409045 [1.0374400962037116, 1.065747307413841] regressions {'tc02_cv': ['M1', 'M5_M1_p99'], 'tc05_outlier': ['M1', 'M5_M1_p99'], 'tc07_uart': ['M1', 'M5_M1_p99', 'M5_M2_p99'], 'tc10_accel': ['M5_M1_p99'], 'tc11_long': ['M1', 'M2']}
+h1_h0 1.0506366139805083 [1.0377088019510736, 1.0657043401598365] regressions {'tc02_cv': ['M5_M1_p99'], 'tc05_outlier': ['M5_M1_p99'], 'tc07_uart': ['M1', 'M5_M1_p99', 'M5_M2_p99'], 'tc10_accel': ['M5_M1_p99'], 'tc11_long': ['M1', 'M2']}
+h2_a2_t6 0.997802490692664 [0.9972693840339298, 0.998359134721493] regressions {}
+h2_a2_t9.2 0.9982145580844879 [0.997734861183224, 0.9987102711470549] regressions {}
+h2_a2_t13.8 0.9986276315142263 [0.998141673915985, 0.9991270321206525] regressions {}
+h2_a4_t6 0.9978579509121239 [0.9970916964188149, 0.998654463723354] regressions {}
+h2_a4_t9.2 0.997644483840965 [0.9971065391292449, 0.9981825886529674] regressions {}
+h2_a4_t13.8 0.9984381653109167 [0.9979542516288618, 0.9989218381799597] regressions {}
+h2_a8_t6 1.0005214177173816 [0.9992616141396273, 1.0018162916273654] regressions {}
+h2_a8_t9.2 0.9975251897841569 [0.9968904473071789, 0.9981593636231411] regressions {}
+h2_a8_t13.8 0.9982946291995439 [0.9977995019298235, 0.9987943615460118] regressions {}
+research/experiments/EXP-0004/metrics.json: OK
+research/experiments/EXP-0004/summary.md: OK
+research/experiments/EXP-0005/metrics.json: OK
+research/experiments/EXP-0005/summary.md: OK
+research/experiments/EXP-0006/metrics.json: OK
+research/experiments/EXP-0006/summary.md: OK
+research/experiments/EXP-0004/config.json: OK
+research/experiments/EXP-0005/config.json: OK
+research/experiments/EXP-0006/config.json: OK
+exit=0

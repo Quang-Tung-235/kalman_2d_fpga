@@ -1,0 +1,85 @@
++ export PYTHONDONTWRITEBYTECODE=1
++ PYTHONDONTWRITEBYTECODE=1
++ iverilog -g2005 -Wall -s tb_nis_corner -o ../verification/rtl-fix-0003/nis.vvp rtl/core/fp32_add.v rtl/core/fp32_div.v rtl/core/fp32_mul.v rtl/core/kalman_core.v rtl/core/mat_add.v rtl/core/mat_mul.v rtl/core/positional_transform.v ../verification/rtl-fix-0003/tb_nis_corner.v
++ vvp -n ../verification/rtl-fix-0003/nis.vvp
+PASS finite pair yields NaN NIS=7fc00000 with gate disabled, gated=1 rej_cnt=0
+PASS MAX_REJ=65535 reaches limit, missing/Inf NIS preserve it, finite sample updates
+../verification/rtl-fix-0003/tb_nis_corner.v:90: $finish called at 4840000 (1ps)
++ ../.venv/bin/python ../verification/rtl-fix-0003/model_check.py
+PASS FP32 NaN NIS with gate disabled and Inf NIS with exhausted MAX_REJ=256
++ ../.venv/bin/python ../verification/rtl-audit/compare_issue001.py ../verification/rtl-fix-0003/directed.log
+x_nan_control index RTL[x/vx/y/vy] hw_f32 f64_v2
+  0 F/F/F/F F/F/F/F F/F/F/F
+  1 F/F/F/F F/F/F/F F/F/F/F
+  2 F/F/F/F F/F/F/F F/F/F/F
+  3 F/F/F/F F/F/F/F F/F/F/F
+  4 F/F/F/F F/F/F/F F/F/F/F
+  5 F/F/F/F F/F/F/F F/F/F/F
+  6 F/F/F/F F/F/F/F F/F/F/F
+  7 F/F/F/F F/F/F/F F/F/F/F
+  8 F/F/F/F F/F/F/F F/F/F/F
+  9 F/F/F/F F/F/F/F F/F/F/F
+warm_y_nan index RTL[x/vx/y/vy] hw_f32 f64_v2
+  0 F/F/F/F F/F/F/F F/F/F/F
+  1 F/F/F/F F/F/F/F F/F/F/F
+  2 F/F/F/F F/F/F/F F/F/F/F
+  3 F/F/F/F F/F/F/F F/F/F/F
+  4 F/F/F/F F/F/F/F F/F/F/F
+  5 F/F/F/F F/F/F/F F/F/F/F
+  6 F/F/F/F F/F/F/F F/F/F/F
+  7 F/F/F/F F/F/F/F F/F/F/F
+  8 F/F/F/F F/F/F/F F/F/F/F
+  9 F/F/F/F F/F/F/F F/F/F/F
+warm_x_pinf index RTL[x/vx/y/vy] hw_f32 f64_v2
+  0 F/F/F/F F/F/F/F F/F/F/F
+  1 F/F/F/F F/F/F/F F/F/F/F
+  2 F/F/F/F F/F/F/F F/F/F/F
+  3 F/F/F/F F/F/F/F F/F/F/F
+  4 F/F/F/F F/F/F/F F/F/F/F
+  5 F/F/F/F F/F/F/F F/F/F/F
+  6 F/F/F/F F/F/F/F F/F/F/F
+  7 F/F/F/F F/F/F/F F/F/F/F
+  8 F/F/F/F F/F/F/F F/F/F/F
+  9 F/F/F/F F/F/F/F F/F/F/F
+warm_y_ninf index RTL[x/vx/y/vy] hw_f32 f64_v2
+  0 F/F/F/F F/F/F/F F/F/F/F
+  1 F/F/F/F F/F/F/F F/F/F/F
+  2 F/F/F/F F/F/F/F F/F/F/F
+  3 F/F/F/F F/F/F/F F/F/F/F
+  4 F/F/F/F F/F/F/F F/F/F/F
+  5 F/F/F/F F/F/F/F F/F/F/F
+  6 F/F/F/F F/F/F/F F/F/F/F
+  7 F/F/F/F F/F/F/F F/F/F/F
+  8 F/F/F/F F/F/F/F F/F/F/F
+  9 F/F/F/F F/F/F/F F/F/F/F
+cold_y_nan index RTL[x/vx/y/vy] hw_f32 f64_v2
+  1 F/F/F/F F/F/F/F F/F/F/F
+  2 F/F/F/F F/F/F/F F/F/F/F
+  3 F/F/F/F F/F/F/F F/F/F/F
+  4 F/F/F/F F/F/F/F F/F/F/F
+  5 F/F/F/F F/F/F/F F/F/F/F
+  6 F/F/F/F F/F/F/F F/F/F/F
+  7 F/F/F/F F/F/F/F F/F/F/F
+  8 F/F/F/F F/F/F/F F/F/F/F
+  9 F/F/F/F F/F/F/F F/F/F/F
+cold_x_pinf index RTL[x/vx/y/vy] hw_f32 f64_v2
+  1 F/F/F/F F/F/F/F F/F/F/F
+  2 F/F/F/F F/F/F/F F/F/F/F
+  3 F/F/F/F F/F/F/F F/F/F/F
+  4 F/F/F/F F/F/F/F F/F/F/F
+  5 F/F/F/F F/F/F/F F/F/F/F
+  6 F/F/F/F F/F/F/F F/F/F/F
+  7 F/F/F/F F/F/F/F F/F/F/F
+  8 F/F/F/F F/F/F/F F/F/F/F
+  9 F/F/F/F F/F/F/F F/F/F/F
+cold_y_ninf index RTL[x/vx/y/vy] hw_f32 f64_v2
+  1 F/F/F/F F/F/F/F F/F/F/F
+  2 F/F/F/F F/F/F/F F/F/F/F
+  3 F/F/F/F F/F/F/F F/F/F/F
+  4 F/F/F/F F/F/F/F F/F/F/F
+  5 F/F/F/F F/F/F/F F/F/F/F
+  6 F/F/F/F F/F/F/F F/F/F/F
+  7 F/F/F/F F/F/F/F F/F/F/F
+  8 F/F/F/F F/F/F/F F/F/F/F
+  9 F/F/F/F F/F/F/F F/F/F/F
+RTL vs hw_f32: 67 matching states (NaN payload/sign ignored); f64_v2 all finite

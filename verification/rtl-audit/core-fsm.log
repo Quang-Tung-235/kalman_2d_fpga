@@ -1,0 +1,19 @@
+$ make -C kalman_2d_fpga core-fsm
+make: Entering directory '/home/tung/kalman_2d_fpga/kalman_2d_fpga'
+iverilog -g2005 -Wall -s tb_core_fsm -o ../verification/rtl-audit/core-fsm.vvp rtl/core/*.v tb/tb_core_fsm.v
+vvp -n ../verification/rtl-audit/core-fsm.vvp
+PASS earliest legal restart and ignored busy start
+PASS reset during active divide, no stale done, fresh init and full update
+PASS GATE=0/+Inf/NaN disables gating, finite default threshold gates
+NaN input reached done d2=7fc00000 d2_nan=1 gated=0 state_y=7fc00000
+FAIL NaN innovation bypasses gate and poisons the update
+wrap sample=255 gated=1 rej_cnt=255 d2=3df977b2
+wrap sample=256 gated=1 rej_cnt=0 d2=3df70883
+wrap sample=257 gated=1 rej_cnt=1 d2=3df4a191
+FAIL MAX_REJ=256 must permit update on sample 257
+FSM summary failures=2
+FATAL: tb/tb_core_fsm.v:195: FAIL FSM audit
+       Time: 271920000  Scope: tb_core_fsm
+make: *** [Makefile:45: core-fsm] Error 1
+make: Leaving directory '/home/tung/kalman_2d_fpga/kalman_2d_fpga'
+exit=2

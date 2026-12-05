@@ -1,0 +1,11 @@
++ git diff --check
++ git diff --exit-code 281b756 -- kalman_2d_fpga/tb/vectors jtag_board_test/rtl jtag_board_test/quartus/kf_jtag kalman_2d_fpga/rtl/comm kalman_2d_fpga/rtl/top uart_board_test archive specs/mathematical-spec.md
++ git diff --stat 281b756 -- 'kalman_2d_fpga/tb/vectors/*_exp.hex'
++ git diff --numstat -- kalman_2d_fpga/rtl/core/kalman_core.v kalman_2d_fpga/scripts/kalman_ref.py kalman_2d_fpga/tb/tb_core_fsm.v kalman_2d_fpga/tb/tb_issue001.v kalman_2d_fpga/docs/RTL_V2_NOTES.md
+14	0	kalman_2d_fpga/docs/RTL_V2_NOTES.md
+20	12	kalman_2d_fpga/rtl/core/kalman_core.v
+9	7	kalman_2d_fpga/scripts/kalman_ref.py
+17	6	kalman_2d_fpga/tb/tb_core_fsm.v
+21	2	kalman_2d_fpga/tb/tb_issue001.v
++ git log -1 '--format=%h %s'
+8f09158 EXP-0001 (Codex): causal prediction benchmark, independent full-matrix reference, V1/V2 baselines on DEV/VALID

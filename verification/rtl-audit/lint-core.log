@@ -1,0 +1,26 @@
+cwd=/home/tung/kalman_2d_fpga/kalman_2d_fpga
+$ verilator --lint-only -Wall --top-module kalman_core rtl/core/fp32_add.v rtl/core/fp32_div.v rtl/core/fp32_mul.v rtl/core/kalman_core.v rtl/core/mat_add.v rtl/core/mat_mul.v rtl/core/positional_transform.v
+%Warning-WIDTHEXPAND: rtl/core/mat_mul.v:47:32: Operator ADD expects 32 or 6 bits on the RHS, but RHS's VARREF 'c' generates 2 bits.
+                                              : ... note: In instance 'kalman_core.u_mm2'
+   47 |             el = M[32 * (4 * r + c) +: 32];
+      |                                ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.020
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:148:31: Signal is not used: 'Hx_f'
+                                                    : ... note: In instance 'kalman_core'
+  148 |     wire [511:0] PHt_f, KH_f, Hx_f;
+      |                               ^~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:170:18: Bits of signal are not used: 'mm1_ot'[3:2]
+                                                    : ... note: In instance 'kalman_core'
+  170 |     wire [6:0]   mm1_ot, mm2_ot;
+      |                  ^~~~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:171:25: Signal is not used: 'a2_ov'
+                                                    : ... note: In instance 'kalman_core'
+  171 |     wire         a1_ov, a2_ov, a3_ov;
+      |                         ^~~~~
+%Warning-UNUSEDSIGNAL: rtl/core/kalman_core.v:173:18: Bits of signal are not used: 'a2_y'[127:64]
+                                                    : ... note: In instance 'kalman_core'
+  173 |     wire [127:0] a2_y, a3_y;
+      |                  ^~~~
+%Error: Exiting due to 5 warning(s)
+exit=1
