@@ -48,7 +48,7 @@ make -C kalman_2d_fpga report-all     # bảng MSE/RMSE và hình tổng hợp
 
 > Báo cáo v1: `BAO_CAO_TONG_QUAN.md`.
 
-## 0. Tóm tắt (đọc 1 phút)
+## 0. Tóm tắt
 
 | Câu hỏi | v1 | v2 |
 |---|---|---|
