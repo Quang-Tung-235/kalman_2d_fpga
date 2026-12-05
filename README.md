@@ -1,4 +1,4 @@
-# Báo cáo nâng cấp v2 — Bộ lọc Kalman 2D FP32 trên FPGA DE2i-150
+Bộ lọc Kalman 2D FP32 trên FPGA DE2i-150
 
 ## Cấu trúc thư mục
 
